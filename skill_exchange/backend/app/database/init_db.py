@@ -11,27 +11,25 @@ def init_db() -> None:
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
-            try:
-                connection.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS bio VARCHAR(500);"))
-                connection.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN DEFAULT FALSE;"))
-                connection.execute(text("ALTER TABLE skills ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE;"))
-                connection.commit()
-            except Exception:
-                pass
 
         Base.metadata.create_all(bind=engine)
 
+        if engine.dialect.name == "postgresql":
+            with engine.begin() as connection:
+                connection.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS bio VARCHAR(500);"))
+                connection.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN DEFAULT FALSE;"))
+                connection.execute(text("ALTER TABLE skills ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT TRUE;"))
+
         try:
-            with engine.connect() as conn:
+            with engine.begin() as conn:
                 if conn.dialect.name == "postgresql":
                     conn.execute(text("CREATE OR REPLACE VIEW contact_requests AS SELECT * FROM connection_requests;"))
                     conn.execute(text("CREATE OR REPLACE VIEW connections AS SELECT * FROM connection_requests;"))
                 else:
                     conn.execute(text("CREATE VIEW IF NOT EXISTS contact_requests AS SELECT * FROM connection_requests;"))
                     conn.execute(text("CREATE VIEW IF NOT EXISTS connections AS SELECT * FROM connection_requests;"))
-                conn.commit()
-        except Exception:
-            pass
+        except Exception as view_exc:
+            logger.warning("Could not create compatibility views: %s", view_exc)
 
         db = SessionLocal()
         try:

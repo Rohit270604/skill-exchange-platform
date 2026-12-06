@@ -1,7 +1,25 @@
 import axios from 'axios';
 
+function resolveApiBaseUrl() {
+  const rawUrl = (
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_API_BASE_URL ||
+    '/api'
+  ).trim();
+
+  if (!rawUrl || rawUrl === '/api' || rawUrl === '/api/v1') {
+    return rawUrl || '/api';
+  }
+
+  const trimmed = rawUrl.replace(/\/+$/, '');
+  if (trimmed.endsWith('/api') || trimmed.endsWith('/api/v1')) {
+    return trimmed;
+  }
+  return `${trimmed}/api`;
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: resolveApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
@@ -22,7 +40,9 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      const isAuthEndpoint = error.config.url?.includes('/auth/login') || error.config.url?.includes('/auth/register');
+      const requestUrl = error.config?.url || '';
+      const isAuthEndpoint =
+        requestUrl.includes('/auth/login') || requestUrl.includes('/auth/register');
       if (!isAuthEndpoint) {
         localStorage.removeItem('token');
         localStorage.removeItem('user');

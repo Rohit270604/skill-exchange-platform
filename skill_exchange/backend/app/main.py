@@ -22,10 +22,11 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    try:
-        init_db()
-    except Exception as e:
-        logger.error("Failed to initialize database: %s", e)
+    if settings.AUTO_INIT_DB:
+        try:
+            init_db()
+        except Exception as e:
+            logger.error("Failed to initialize database: %s", e)
     yield
 
 
@@ -35,10 +36,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+cors_origin_regex = settings.CORS_ORIGIN_REGEX
+if cors_origin_regex is None and not settings.is_production:
+    cors_origin_regex = r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origins=settings.cors_origins,
+    allow_origin_regex=cors_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
