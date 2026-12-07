@@ -78,7 +78,7 @@ Add the following environment variables in **Render → Service → Environment*
 | **Build command** | `npm run build` |
 | **Build output directory** | `dist` |
 
-> **SPA Routing:** `frontend/public/_redirects` contains `/* /index.html 200`, which Vite copies into `frontend/dist/_redirects` during `npm run build`. This ensures React Router routes (e.g., `/dashboard`, `/sessions/1/room`, `/admin/dashboard`) work on direct loads and browser refreshes on Cloudflare Pages.
+> **SPA Routing:** `frontend/wrangler.jsonc` configures `"not_found_handling": "single-page-application"` with `"directory": "./dist"` for Cloudflare Workers Static Assets (do not add `/* /index.html 200` in `_redirects`, which triggers Cloudflare error `100324`). This ensures React Router routes (e.g., `/dashboard`, `/sessions/1/room`, `/admin/dashboard`) work on direct loads and browser refreshes.
 
 ---
 

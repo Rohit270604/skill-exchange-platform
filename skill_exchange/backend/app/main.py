@@ -1,3 +1,12 @@
+import os
+
+# Keep OpenBLAS/OMP single-threaded on small containers (e.g., Render Free 512 MB)
+# so NumPy/scikit-learn do not preallocate hundreds of MB of thread buffers.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI

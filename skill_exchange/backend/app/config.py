@@ -96,7 +96,12 @@ class Settings(BaseSettings):
         if value is None:
             return None
         cleaned = str(value).strip().rstrip("/")
-        return cleaned or None
+        if not cleaned:
+            return None
+        parsed = urlparse(cleaned)
+        if parsed.scheme and parsed.netloc:
+            return f"{parsed.scheme}://{parsed.netloc}"
+        return cleaned
 
     @field_validator("SECRET_KEY")
     @classmethod
