@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Avatar from './Avatar';
 import connectionService from '../services/connectionService';
 
@@ -12,6 +12,13 @@ export default function ConnectModal({
   const [message, setMessage] = useState(defaultMessage);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setMessage(defaultMessage || '');
+      setError('');
+    }
+  }, [isOpen, defaultMessage]);
 
   if (!isOpen || !targetUser) return null;
 
@@ -62,7 +69,7 @@ export default function ConnectModal({
   return (
     <div
       id="connect-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget && !isSubmitting) onClose();
       }}
@@ -71,11 +78,11 @@ export default function ConnectModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="connect-modal-title"
-        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden"
+        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden animate-modal-in"
       >
         <div className="absolute top-0 right-0 w-48 h-48 bg-peach-500/10 rounded-full blur-3xl pointer-events-none -mr-12 -mt-12" />
 
-        <div className="flex items-start justify-between pb-4 border-b border-gray-100">
+        <div className="relative z-10 flex items-start justify-between pb-4 border-b border-gray-100">
           <div className="flex items-center gap-3">
             <Avatar
               src={targetPhoto}
@@ -84,7 +91,7 @@ export default function ConnectModal({
               className="ring-2 ring-peach-200"
             />
             <div>
-              <h3 id="connect-modal-title" className="text-lg font-bold text-gray-900 tracking-tight">
+              <h3 id="connect-modal-title" className="text-lg font-display font-bold text-gray-900 tracking-tight">
                 Connect with {targetName}
               </h3>
               <p className="text-xs text-gray-500 mt-0.5">
@@ -97,7 +104,7 @@ export default function ConnectModal({
             id="close-connect-modal-btn"
             onClick={onClose}
             disabled={isSubmitting}
-            className="text-gray-400 hover:text-gray-700 p-1 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
+            className="text-gray-400 hover:text-gray-700 p-1.5 rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-50"
             aria-label="Close dialog"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -107,12 +114,12 @@ export default function ConnectModal({
         </div>
 
         {targetBio && (
-          <p className="mt-3 text-xs text-gray-700 italic line-clamp-2 bg-[#f8f9fa] p-2.5 rounded-xl border border-gray-200">
-            "{targetBio}"
+          <p className="relative z-10 mt-3 text-xs text-gray-700 italic line-clamp-2 bg-[#f8f9fa] p-2.5 rounded-xl border border-gray-200">
+            &ldquo;{targetBio}&rdquo;
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form onSubmit={handleSubmit} className="relative z-10 mt-4 space-y-4">
           {error && (
             <div
               id="connect-modal-error"
@@ -162,7 +169,7 @@ export default function ConnectModal({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={`Introduce yourself and mention why you'd like to connect with ${targetName}...`}
-              className="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500 transition-all shadow-sm"
+              className="w-full bg-white border border-gray-300 rounded-xl p-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500 transition-all shadow-2xs"
             />
           </div>
 
@@ -180,7 +187,7 @@ export default function ConnectModal({
               type="submit"
               id="connect-modal-submit-btn"
               disabled={isSubmitting}
-              className="px-5 py-2 text-xs font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl transition-all shadow-sm active:scale-[0.98] disabled:opacity-60 flex items-center space-x-1.5"
+              className="px-5 py-2 text-xs font-semibold text-white bg-peach-500 hover:bg-peach-600 btn-green-glow rounded-xl transition-all shadow-sm active:scale-[0.98] disabled:opacity-60 flex items-center space-x-1.5"
             >
               {isSubmitting ? (
                 <>

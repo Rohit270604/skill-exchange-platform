@@ -19,18 +19,17 @@ import adminService from '../../services/adminService';
 import LoadingSpinner from '../../components/LoadingSpinner';
 
 const CATEGORY_COLORS = [
-  '#4f46e5', // indigo
-  '#06b6d4', // cyan
-  '#10b981', // emerald
-  '#f59e0b', // amber
-  '#ec4899', // pink
-  '#8b5cf6', // purple
-  '#f97316', // orange
-  '#64748b', // slate
+  '#2f8d46',
+  '#1e622f',
+  '#66bb6a',
+  '#0d9488',
+  '#16a34a',
+  '#a5d6a7',
+  '#f59e0b',
+  '#64748b',
 ];
 
 export default function AdminReports() {
-  // Report Datasets
   const [summary, setSummary] = useState(null);
   const [popularSkills, setPopularSkills] = useState([]);
   const [learningSkills, setLearningSkills] = useState([]);
@@ -39,13 +38,11 @@ export default function AdminReports() {
   const [rawUsers, setRawUsers] = useState([]);
   const [rawSkills, setRawSkills] = useState([]);
 
-  // Filter States
   const [growthDays, setGrowthDays] = useState(null); // null = all time, 30, 7
   const [popularLimit, setPopularLimit] = useState(10);
   const [learningLimit, setLearningLimit] = useState(10);
   const [activeTableTab, setActiveTableTab] = useState('popular'); // 'popular' | 'learning' | 'categories'
 
-  // UI States
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
@@ -88,10 +85,8 @@ export default function AdminReports() {
     fetchReports();
   }, [fetchReports]);
 
-  // Derived KPIs
   const totalUsers = summary?.total_users || 0;
   const activeUsers = summary?.active_users || 0;
-  const blockedUsers = summary?.blocked_users || 0;
   const totalSkills = summary?.total_skills || 0;
   const totalConnections = summary?.total_connections || 0;
   const pendingRequests = summary?.pending_connection_requests || 0;
@@ -100,7 +95,6 @@ export default function AdminReports() {
   const activationRate = totalUsers > 0 ? Math.round((activeUsers / totalUsers) * 100) : 0;
   const acceptanceRate = totalConnections > 0 ? Math.round((acceptedConnections / totalConnections) * 100) : 0;
 
-  // CSV Export Utilities
   const downloadCSV = (filename, csvContent) => {
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -186,11 +180,10 @@ export default function AdminReports() {
       title="Platform Reports & Analytics"
       subtitle="Visual analytics grounded in real PostgreSQL database queries"
     >
-      {/* Toast Notice */}
       {exportNotice && (
-        <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between shadow-2xs">
+        <div className="mb-6 p-4 rounded-xl bg-peach-50 border border-peach-200 text-peach-900 text-sm flex items-center justify-between shadow-2xs animate-fade-in">
           <div className="flex items-center space-x-2.5">
-            <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5 text-peach-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
             </svg>
             <span className="font-medium">{exportNotice}</span>
@@ -216,11 +209,11 @@ export default function AdminReports() {
         </div>
       )}
 
-      {/* Top Action Bar with Refresh */}
+      {/* Top Action Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-            <span className="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-200">
+            <span className="w-1.5 h-1.5 mr-1.5 rounded-full bg-peach-500 animate-pulse"></span>
             PostgreSQL Grounded Live Data
           </span>
         </div>
@@ -228,10 +221,10 @@ export default function AdminReports() {
           <button
             onClick={() => fetchReports(true)}
             disabled={refreshing}
-            className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors shadow-2xs disabled:opacity-50"
+            className="inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-xl text-gray-700 hover:text-peach-700 bg-white border border-gray-200 hover:border-peach-300 hover:bg-peach-50 transition-all shadow-2xs disabled:opacity-50"
           >
             <svg
-              className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? 'animate-spin text-indigo-600' : 'text-gray-500'}`}
+              className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? 'animate-spin text-peach-600' : 'text-peach-600'}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -242,7 +235,7 @@ export default function AdminReports() {
           </button>
           <button
             onClick={exportMetricsJSON}
-            className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition-colors shadow-2xs"
+            className="inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-xl text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow"
           >
             Export Snapshot JSON
           </button>
@@ -250,103 +243,96 @@ export default function AdminReports() {
       </div>
 
       {/* Core KPI Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {/* Total Connections */}
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-5 shadow-glass">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Connections</span>
-            <span className="p-1.5 rounded-lg bg-teal-50 text-teal-600">
+            <span className="p-1.5 rounded-xl bg-peach-100 text-peach-700">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-teal-600 mt-2">{totalConnections}</div>
+          <div className="text-3xl font-display font-extrabold text-peach-700 mt-2">{totalConnections}</div>
           <div className="mt-1 text-xs text-gray-500">
             {acceptedConnections} accepted ({acceptanceRate}%)
           </div>
         </div>
 
-        {/* Pending Requests */}
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-5 shadow-glass">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Pending Requests</span>
-            <span className="p-1.5 rounded-lg bg-amber-50 text-amber-600">
+            <span className="p-1.5 rounded-xl bg-amber-50 text-amber-600">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-amber-600 mt-2">{pendingRequests}</div>
-          <div className="mt-1 text-xs text-gray-500">
-            Awaiting recipient decision
-          </div>
+          <div className="text-3xl font-display font-extrabold text-amber-600 mt-2">{pendingRequests}</div>
+          <div className="mt-1 text-xs text-gray-500">Awaiting recipient decision</div>
         </div>
 
-        {/* Active Users */}
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-5 shadow-glass">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Active Community</span>
-            <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+            <span className="p-1.5 rounded-xl bg-peach-100 text-peach-700">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-emerald-600 mt-2">{activeUsers}</div>
+          <div className="text-3xl font-display font-extrabold text-peach-700 mt-2">{activeUsers}</div>
           <div className="mt-1 text-xs text-gray-500">
             Of {totalUsers} registered users ({activationRate}%)
           </div>
         </div>
 
-        {/* Total Skills */}
-        <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-5 shadow-glass">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Catalog Skills</span>
-            <span className="p-1.5 rounded-lg bg-purple-50 text-purple-600">
+            <span className="p-1.5 rounded-xl bg-peach-100 text-peach-700">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </span>
           </div>
-          <div className="text-3xl font-extrabold text-purple-600 mt-2">{totalSkills}</div>
+          <div className="text-3xl font-display font-extrabold text-gray-900 mt-2">{totalSkills}</div>
           <div className="mt-1 text-xs text-gray-500">
             Across {categoryData.length} active categories
           </div>
         </div>
       </div>
 
-      {/* Primary Visualizations Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Chart 1: User Growth Over Time */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-2xs flex flex-col justify-between">
+      {/* Primary Visualizations */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-base font-bold text-gray-900">User Growth Over Time</h2>
+                <h2 className="text-base font-display font-bold text-gray-900">User Growth Over Time</h2>
                 <p className="text-xs text-gray-500">Daily registrations and cumulative community trajectory</p>
               </div>
-              <div className="flex items-center bg-gray-100 p-0.5 rounded-lg text-xs font-medium">
+              <div className="flex items-center bg-white border border-gray-200 p-0.5 rounded-xl text-xs font-medium">
                 <button
                   onClick={() => setGrowthDays(7)}
-                  className={`px-2.5 py-1 rounded-md transition-all ${
-                    growthDays === 7 ? 'bg-white shadow-2xs text-indigo-700 font-bold' : 'text-gray-600 hover:text-gray-900'
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    growthDays === 7 ? 'bg-peach-100 text-peach-800 font-bold' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   7D
                 </button>
                 <button
                   onClick={() => setGrowthDays(30)}
-                  className={`px-2.5 py-1 rounded-md transition-all ${
-                    growthDays === 30 ? 'bg-white shadow-2xs text-indigo-700 font-bold' : 'text-gray-600 hover:text-gray-900'
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    growthDays === 30 ? 'bg-peach-100 text-peach-800 font-bold' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   30D
                 </button>
                 <button
                   onClick={() => setGrowthDays(null)}
-                  className={`px-2.5 py-1 rounded-md transition-all ${
-                    growthDays === null ? 'bg-white shadow-2xs text-indigo-700 font-bold' : 'text-gray-600 hover:text-gray-900'
+                  className={`px-2.5 py-1 rounded-lg transition-all ${
+                    growthDays === null ? 'bg-peach-100 text-peach-800 font-bold' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   All Time
@@ -364,12 +350,12 @@ export default function AdminReports() {
                   <AreaChart data={userGrowth} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="growthTotal" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#2f8d46" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#2f8d46" stopOpacity={0.0} />
                       </linearGradient>
                       <linearGradient id="growthNew" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#66bb6a" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#66bb6a" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
@@ -399,7 +385,7 @@ export default function AdminReports() {
                       type="monotone"
                       dataKey="total_users"
                       name="Total Cumulative Users"
-                      stroke="#4f46e5"
+                      stroke="#2f8d46"
                       strokeWidth={2}
                       fillOpacity={1}
                       fill="url(#growthTotal)"
@@ -408,7 +394,7 @@ export default function AdminReports() {
                       type="monotone"
                       dataKey="new_users"
                       name="New Registrations"
-                      stroke="#06b6d4"
+                      stroke="#66bb6a"
                       strokeWidth={2}
                       fillOpacity={1}
                       fill="url(#growthNew)"
@@ -425,15 +411,14 @@ export default function AdminReports() {
           </div>
         </div>
 
-        {/* Chart 2: Users by Skill Category Donut */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-2xs flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-gray-900">Users by Skill Category</h2>
+                <h2 className="text-base font-display font-bold text-gray-900">Users by Skill Category</h2>
                 <p className="text-xs text-gray-500">Distribution of platform members across skill taxonomy domains</p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-peach-100 text-peach-800 border border-peach-200">
                 Taxonomy Split
               </span>
             </div>
@@ -492,14 +477,13 @@ export default function AdminReports() {
         </div>
       </div>
 
-      {/* Secondary Visualizations: Popular Skills vs Learning Demands */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        {/* Chart 3: Most Popular Skills (Offered/Known) */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-2xs flex flex-col justify-between">
+      {/* Secondary Visualizations */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-gray-900">Most Popular Skills</h2>
+                <h2 className="text-base font-display font-bold text-gray-900">Most Popular Skills</h2>
                 <p className="text-xs text-gray-500">Skills most offered and shared by community teachers</p>
               </div>
               <div className="flex items-center space-x-1 text-xs">
@@ -507,7 +491,7 @@ export default function AdminReports() {
                 <select
                   value={popularLimit}
                   onChange={(e) => setPopularLimit(Number(e.target.value))}
-                  className="bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 text-xs text-gray-700"
+                  className="bg-white border border-gray-200 rounded-lg px-2 py-0.5 text-xs text-gray-700"
                 >
                   <option value={5}>Top 5</option>
                   <option value={10}>Top 10</option>
@@ -549,7 +533,7 @@ export default function AdminReports() {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="user_count" name="Members Offering" fill="#3b82f6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="user_count" name="Members Offering" fill="#2f8d46" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -557,17 +541,16 @@ export default function AdminReports() {
           </div>
 
           <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400 mt-2">
-            <span>Filter: skill_type IN ('offered', 'known')</span>
+            <span>Filter: skill_type IN (&apos;offered&apos;, &apos;known&apos;)</span>
             <span>Top {popularSkills.length} skills listed</span>
           </div>
         </div>
 
-        {/* Chart 4: Most Requested Learning Skills (Wanted) */}
-        <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-2xs flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-gray-900">Most Requested Learning Skills</h2>
+                <h2 className="text-base font-display font-bold text-gray-900">Most Requested Learning Skills</h2>
                 <p className="text-xs text-gray-500">Skills learners are seeking to acquire via exchanges</p>
               </div>
               <div className="flex items-center space-x-1 text-xs">
@@ -575,7 +558,7 @@ export default function AdminReports() {
                 <select
                   value={learningLimit}
                   onChange={(e) => setLearningLimit(Number(e.target.value))}
-                  className="bg-gray-50 border border-gray-200 rounded px-1.5 py-0.5 text-xs text-gray-700"
+                  className="bg-white border border-gray-200 rounded-lg px-2 py-0.5 text-xs text-gray-700"
                 >
                   <option value={5}>Top 5</option>
                   <option value={10}>Top 10</option>
@@ -617,7 +600,7 @@ export default function AdminReports() {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="request_count" name="Learner Requests" fill="#f59e0b" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="request_count" name="Learner Requests" fill="#66bb6a" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -625,25 +608,25 @@ export default function AdminReports() {
           </div>
 
           <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400 mt-2">
-            <span>Filter: skill_type = 'wanted'</span>
+            <span>Filter: skill_type = &apos;wanted&apos;</span>
             <span>Top {learningSkills.length} learning targets</span>
           </div>
         </div>
       </div>
 
       {/* Tabbed Data Breakdown Tables */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-2xs mb-8 overflow-hidden">
-        <div className="p-4 border-b border-gray-200 bg-gray-50/75 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="glass-card rounded-2xl border border-gray-200/80 shadow-glass mb-6 overflow-hidden">
+        <div className="p-4 border-b border-gray-200/80 bg-peach-50/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-gray-900">Detailed Report Breakdowns</h2>
+            <h2 className="text-sm font-display font-bold text-gray-900">Detailed Report Breakdowns</h2>
             <p className="text-xs text-gray-500">Live PostgreSQL tabular aggregates</p>
           </div>
-          <div className="flex items-center space-x-1 bg-white border border-gray-200 p-0.5 rounded-lg shadow-2xs text-xs">
+          <div className="flex flex-wrap items-center space-x-1 bg-white border border-gray-200 p-1 rounded-xl shadow-2xs text-xs">
             <button
               onClick={() => setActiveTableTab('popular')}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 activeTableTab === 'popular'
-                  ? 'bg-indigo-600 text-white font-semibold'
+                  ? 'bg-peach-500 text-white font-semibold'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -651,9 +634,9 @@ export default function AdminReports() {
             </button>
             <button
               onClick={() => setActiveTableTab('learning')}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 activeTableTab === 'learning'
-                  ? 'bg-amber-600 text-white font-semibold'
+                  ? 'bg-peach-500 text-white font-semibold'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -661,9 +644,9 @@ export default function AdminReports() {
             </button>
             <button
               onClick={() => setActiveTableTab('categories')}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
                 activeTableTab === 'categories'
-                  ? 'bg-purple-600 text-white font-semibold'
+                  ? 'bg-peach-500 text-white font-semibold'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -672,20 +655,19 @@ export default function AdminReports() {
           </div>
         </div>
 
-        {/* Tab 1: Popular Skills Table */}
         {activeTableTab === 'popular' && (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-xs">
-              <thead className="bg-gray-50">
+              <thead className="bg-peach-50/50">
                 <tr>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Rank</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Skill Name</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Offered By</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Share</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Rank</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Skill Name</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Category</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Offered By</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 bg-white">
+              <tbody className="divide-y divide-gray-100">
                 {popularSkills.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-gray-400">
@@ -694,11 +676,11 @@ export default function AdminReports() {
                   </tr>
                 ) : (
                   popularSkills.map((skill, idx) => (
-                    <tr key={skill.id} className="hover:bg-gray-50/80 transition-colors">
+                    <tr key={skill.id} className="hover:bg-peach-50/40 transition-colors">
                       <td className="px-4 py-3 font-bold text-gray-400">#{idx + 1}</td>
                       <td className="px-4 py-3 font-semibold text-gray-900">{skill.name}</td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-peach-50 text-peach-800 border border-peach-200">
                           {skill.category}
                         </span>
                       </td>
@@ -710,7 +692,7 @@ export default function AdminReports() {
                           <div className="w-24 bg-gray-100 rounded-full h-1.5 overflow-hidden">
                             <div
                               style={{ width: `${Math.min(100, skill.percentage || 0)}%` }}
-                              className="bg-blue-600 h-full rounded-full"
+                              className="bg-peach-500 h-full rounded-full"
                             />
                           </div>
                           <span className="text-gray-500 font-medium">{skill.percentage || 0}%</span>
@@ -724,20 +706,19 @@ export default function AdminReports() {
           </div>
         )}
 
-        {/* Tab 2: Learning Demands Table */}
         {activeTableTab === 'learning' && (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-xs">
-              <thead className="bg-gray-50">
+              <thead className="bg-peach-50/50">
                 <tr>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Rank</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Skill Name</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Learner Requests</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Demand Share</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Rank</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Skill Name</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Category</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Learner Requests</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Demand Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 bg-white">
+              <tbody className="divide-y divide-gray-100">
                 {learningSkills.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-gray-400">
@@ -746,11 +727,11 @@ export default function AdminReports() {
                   </tr>
                 ) : (
                   learningSkills.map((skill, idx) => (
-                    <tr key={skill.id} className="hover:bg-gray-50/80 transition-colors">
+                    <tr key={skill.id} className="hover:bg-peach-50/40 transition-colors">
                       <td className="px-4 py-3 font-bold text-gray-400">#{idx + 1}</td>
                       <td className="px-4 py-3 font-semibold text-gray-900">{skill.name}</td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
                           {skill.category}
                         </span>
                       </td>
@@ -762,7 +743,7 @@ export default function AdminReports() {
                           <div className="w-24 bg-gray-100 rounded-full h-1.5 overflow-hidden">
                             <div
                               style={{ width: `${Math.min(100, skill.percentage || 0)}%` }}
-                              className="bg-amber-500 h-full rounded-full"
+                              className="bg-peach-400 h-full rounded-full"
                             />
                           </div>
                           <span className="text-gray-500 font-medium">{skill.percentage || 0}%</span>
@@ -776,19 +757,18 @@ export default function AdminReports() {
           </div>
         )}
 
-        {/* Tab 3: Categories Table */}
         {activeTableTab === 'categories' && (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-xs">
-              <thead className="bg-gray-50">
+              <thead className="bg-peach-50/50">
                 <tr>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Category</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Active Users</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Catalog Skills</th>
-                  <th className="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">User Distribution</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Category</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Active Users</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">Catalog Skills</th>
+                  <th className="px-4 py-3 text-left font-bold text-gray-600 uppercase tracking-wider">User Distribution</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 bg-white">
+              <tbody className="divide-y divide-gray-100">
                 {categoryData.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="px-4 py-8 text-center text-gray-400">
@@ -797,7 +777,7 @@ export default function AdminReports() {
                   </tr>
                 ) : (
                   categoryData.map((cat) => (
-                    <tr key={cat.category} className="hover:bg-gray-50/80 transition-colors">
+                    <tr key={cat.category} className="hover:bg-peach-50/40 transition-colors">
                       <td className="px-4 py-3 font-semibold text-gray-900">{cat.category}</td>
                       <td className="px-4 py-3 font-bold text-gray-800">{cat.user_count}</td>
                       <td className="px-4 py-3 text-gray-600">{cat.skill_count}</td>
@@ -806,7 +786,7 @@ export default function AdminReports() {
                           <div className="w-24 bg-gray-100 rounded-full h-1.5 overflow-hidden">
                             <div
                               style={{ width: `${Math.min(100, cat.percentage || 0)}%` }}
-                              className="bg-purple-600 h-full rounded-full"
+                              className="bg-peach-600 h-full rounded-full"
                             />
                           </div>
                           <span className="text-gray-500 font-medium">{cat.percentage || 0}%</span>
@@ -822,17 +802,16 @@ export default function AdminReports() {
       </div>
 
       {/* Export Section */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-2xs mb-8">
-        <h2 className="text-base font-bold text-gray-900 mb-1">Export Data Reports</h2>
+      <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass mb-6">
+        <h2 className="text-base font-display font-bold text-gray-900 mb-1">Export Data Reports</h2>
         <p className="text-xs text-gray-500 mb-6">
           Download datasets in CSV and JSON formats for audit, backup, or offline compliance reporting.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Export Users CSV */}
-          <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 flex flex-col justify-between">
+          <div className="p-4 rounded-xl border border-gray-200/80 bg-white/80 flex flex-col justify-between">
             <div>
-              <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-peach-100 text-peach-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
@@ -844,17 +823,16 @@ export default function AdminReports() {
             </div>
             <button
               onClick={exportUsersCSV}
-              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-lg transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
+              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-peach-800 bg-peach-50 border border-peach-200 hover:bg-peach-100 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
             >
               <span>Download Users CSV</span>
               <span>&darr;</span>
             </button>
           </div>
 
-          {/* Export Skills CSV */}
-          <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 flex flex-col justify-between">
+          <div className="p-4 rounded-xl border border-gray-200/80 bg-white/80 flex flex-col justify-between">
             <div>
-              <div className="w-9 h-9 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-peach-100 text-peach-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
@@ -866,17 +844,16 @@ export default function AdminReports() {
             </div>
             <button
               onClick={exportSkillsCSV}
-              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-purple-700 bg-white border border-purple-200 hover:bg-purple-50 rounded-lg transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
+              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-peach-800 bg-peach-50 border border-peach-200 hover:bg-peach-100 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
             >
               <span>Download Skills CSV</span>
               <span>&darr;</span>
             </button>
           </div>
 
-          {/* Export Metrics JSON */}
-          <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 flex flex-col justify-between">
+          <div className="p-4 rounded-xl border border-gray-200/80 bg-white/80 flex flex-col justify-between">
             <div>
-              <div className="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-peach-100 text-peach-700 flex items-center justify-center mb-3">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
@@ -888,7 +865,7 @@ export default function AdminReports() {
             </div>
             <button
               onClick={exportMetricsJSON}
-              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-amber-700 bg-white border border-amber-200 hover:bg-amber-50 rounded-lg transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
+              className="mt-4 w-full py-2 px-3 text-xs font-semibold text-peach-800 bg-peach-50 border border-peach-200 hover:bg-peach-100 rounded-xl transition-colors flex items-center justify-center space-x-1.5 shadow-2xs"
             >
               <span>Download Snapshot JSON</span>
               <span>&darr;</span>
@@ -898,33 +875,33 @@ export default function AdminReports() {
       </div>
 
       {/* System Audit Information */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden">
-        <div className="p-4 border-b border-gray-200 bg-gray-50/75 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-gray-900">System Information & Security Audit</h2>
+      <div className="glass-card rounded-2xl border border-gray-200/80 shadow-glass overflow-hidden">
+        <div className="p-4 border-b border-gray-200/80 bg-peach-50/40 flex items-center justify-between">
+          <h2 className="text-sm font-display font-bold text-gray-900">System Information & Security Audit</h2>
           <span className="text-[11px] font-semibold text-gray-500">Live Backend Services</span>
         </div>
         <div className="divide-y divide-gray-100 text-xs">
-          <div className="p-3.5 flex items-center justify-between">
+          <div className="p-3.5 flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium text-gray-600">Admin Endpoint Protection</span>
-            <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+            <span className="font-semibold text-peach-800 bg-peach-50 px-2.5 py-0.5 rounded-lg border border-peach-200">
               require_admin Guard Active (HTTP 401/403)
             </span>
           </div>
-          <div className="p-3.5 flex items-center justify-between">
+          <div className="p-3.5 flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium text-gray-600">Password Encryption</span>
-            <span className="font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+            <span className="font-semibold text-peach-800 bg-peach-50 px-2.5 py-0.5 rounded-lg border border-peach-200">
               Bcrypt Hashing (Never Exposed via API)
             </span>
           </div>
-          <div className="p-3.5 flex items-center justify-between">
+          <div className="p-3.5 flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium text-gray-600">Database Engine</span>
             <span className="font-semibold text-gray-800">
               PostgreSQL / SQLAlchemy ORM with Connection Pooling
             </span>
           </div>
-          <div className="p-3.5 flex items-center justify-between">
+          <div className="p-3.5 flex flex-wrap items-center justify-between gap-2">
             <span className="font-medium text-gray-600">Report APIs Active</span>
-            <span className="font-semibold text-gray-800">
+            <span className="font-semibold text-gray-800 break-all">
               /api/admin/reports/popular-skills, /api/admin/reports/learning-skills, /api/admin/reports/user-growth
             </span>
           </div>

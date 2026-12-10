@@ -7,20 +7,17 @@ function getScoreTheme(score) {
     return {
       badgeBg: 'bg-peach-100 text-peach-800 border-peach-300',
       progressBar: 'from-peach-600 to-peach-500',
-      glow: '',
     };
   }
   if (score >= 50) {
     return {
       badgeBg: 'bg-peach-50 text-peach-700 border-peach-200',
       progressBar: 'from-peach-500 to-peach-400',
-      glow: '',
     };
   }
   return {
     badgeBg: 'bg-gray-100 text-gray-700 border-gray-200',
     progressBar: 'from-gray-400 to-gray-500',
-    glow: '',
   };
 }
 
@@ -49,6 +46,10 @@ export default function RecommendationCard({
     recommendation.profile?.profile_photo_url ||
     recommendation.profile_information?.profile_photo_url;
   const matchingSkills = recommendation.matching_skills || [];
+  const learningMatchSkills = recommendation.learning_match?.skills || [];
+  const isReciprocal = Boolean(recommendation.reciprocal_match && learningMatchSkills.length > 0);
+  const hasMatchScore =
+    recommendation.match_score !== undefined && recommendation.match_score !== null;
   const matchScore = recommendation.match_score ?? 0;
   const reason =
     recommendation.reason ||
@@ -58,31 +59,32 @@ export default function RecommendationCard({
   const theme = getScoreTheme(matchScore);
 
   return (
-    <div
-      className="group relative bg-white border border-gray-200 hover:border-peach-400 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden"
-    >
-      <div className="absolute top-0 right-0 w-36 h-36 bg-peach-500/5 rounded-full blur-2xl pointer-events-none group-hover:bg-peach-500/10 transition-colors" />
+    <div className="group relative glass-card border border-gray-200/80 hover:border-peach-400 rounded-2xl p-5 sm:p-6 shadow-glass hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-0 right-0 w-36 h-36 bg-peach-500/[0.06] rounded-full blur-2xl pointer-events-none group-hover:bg-peach-500/15 transition-colors"
+      />
 
-      <div>
+      <div className="relative z-10">
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-gray-100">
           <div className="flex items-center gap-3.5 min-w-0">
             <Avatar
               src={photoUrl}
               name={name}
               size="md"
-              className="ring-2 ring-gray-100 group-hover:ring-peach-400 transition-all flex-shrink-0"
+              className="ring-2 ring-peach-100 group-hover:ring-peach-400 transition-all flex-shrink-0"
             />
             <div className="min-w-0">
-              <h3 className="text-base font-bold text-gray-900 tracking-tight leading-snug truncate group-hover:text-peach-700 transition-colors">
+              <h3 className="text-base font-display font-bold text-gray-900 tracking-tight leading-snug truncate group-hover:text-peach-700 transition-colors">
                 {name}
               </h3>
-              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                <span className="text-xs font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded-md border border-gray-200">
+              <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                <span className="text-[11px] font-semibold text-gray-700 bg-gray-100/90 px-2 py-0.5 rounded-md border border-gray-200/80">
                   {experience}
                 </span>
                 {location && (
                   <span className="text-xs text-gray-500 flex items-center gap-0.5 truncate">
-                    <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-3 h-3 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     </svg>
                     {location}
@@ -92,44 +94,73 @@ export default function RecommendationCard({
             </div>
           </div>
 
-          <div className="flex flex-col items-end flex-shrink-0">
-            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${theme.badgeBg}`}>
-              Match: {matchScore}%
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-3 w-full bg-gray-100 rounded-full h-1.5 overflow-hidden border border-gray-200">
-          <div
-            className={`h-full rounded-full bg-gradient-to-r ${theme.progressBar} transition-all duration-500`}
-            style={{ width: `${Math.min(Math.max(matchScore, 5), 100)}%` }}
-          />
-        </div>
-
-        <div className="mt-4">
-          <div className="flex items-center justify-between text-xs text-gray-500 font-semibold uppercase tracking-wider mb-2">
-            <span>Knows (Matching your goals):</span>
-            <span className="text-peach-700 font-semibold normal-case">
-              {matchingSkills.length} {matchingSkills.length === 1 ? 'skill' : 'skills'}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {matchingSkills.map((skill, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-peach-50 text-peach-800 border border-peach-200 shadow-sm"
-              >
-                <svg className="w-3 h-3 mr-1 text-peach-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                </svg>
-                {skill}
+          {hasMatchScore && (
+            <div className="flex flex-col items-end flex-shrink-0 gap-1">
+              <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${theme.badgeBg}`}>
+                Match: {matchScore}%
               </span>
-            ))}
-          </div>
+              {isReciprocal && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-peach-500 text-white shadow-2xs">
+                  Mutual Swap
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="mt-4 bg-[#f8f9fa] border border-gray-200 rounded-xl p-3 shadow-sm">
+        {hasMatchScore && (
+          <div className="mt-3 w-full bg-gray-100 rounded-full h-1.5 overflow-hidden border border-gray-200/70">
+            <div
+              className={`h-full rounded-full bg-gradient-to-r ${theme.progressBar} transition-all duration-500`}
+              style={{ width: `${Math.min(Math.max(matchScore, 5), 100)}%` }}
+            />
+          </div>
+        )}
+
+        <div className="mt-4 space-y-3">
+          <div>
+            <div className="flex items-center justify-between text-[11px] text-gray-500 font-bold uppercase tracking-wider mb-1.5">
+              <span>Can Teach You</span>
+              <span className="text-peach-700 font-semibold normal-case">
+                {matchingSkills.length} {matchingSkills.length === 1 ? 'skill' : 'skills'}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {matchingSkills.map((skill, index) => (
+                <span
+                  key={index}
+                  className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-peach-50 text-peach-800 border border-peach-200 shadow-2xs"
+                >
+                  <svg className="w-3 h-3 mr-1 text-peach-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {learningMatchSkills.length > 0 && (
+            <div>
+              <div className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mb-1.5">
+                Wants To Learn From You
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {learningMatchSkills.map((skill, index) => (
+                  <span
+                    key={index}
+                    className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-white text-gray-700 border border-gray-200"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 bg-[#f8f9fa]/90 border border-gray-200/80 rounded-xl p-3">
           <div className="flex items-start gap-2">
             <svg
               className="w-4 h-4 text-peach-600 mt-0.5 flex-shrink-0"
@@ -144,23 +175,16 @@ export default function RecommendationCard({
                 d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <div className="text-xs">
-              <span className="font-semibold text-gray-600 uppercase tracking-wider block mb-0.5">
-                Reason:
-              </span>
-              <p className="text-gray-700 italic leading-relaxed">
-                "{reason}"
-              </p>
-            </div>
+            <p className="text-xs text-gray-700 leading-relaxed">{reason}</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-gray-100 flex items-center gap-2.5">
+      <div className="relative z-10 mt-5 pt-4 border-t border-gray-100 flex items-center gap-2.5">
         <Link
           to={`/users/${userId}`}
           id={`recommendation-view-${userId}`}
-          className="flex-1 text-center px-3.5 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-xl transition-all shadow-sm"
+          className="flex-1 text-center px-3.5 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 rounded-xl transition-all shadow-2xs"
         >
           View Profile
         </Link>
@@ -168,7 +192,7 @@ export default function RecommendationCard({
         {connectionStatus === 'accepted' ? (
           <span
             id={`recommendation-connect-${userId}`}
-            className="flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-100 text-peach-800 border border-peach-300 shadow-sm"
+            className="flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-100 text-peach-800 border border-peach-300 shadow-2xs"
           >
             <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
@@ -184,7 +208,7 @@ export default function RecommendationCard({
             className={`flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl transition-all shadow-sm ${
               isConnected || connectionStatus === 'pending'
                 ? 'bg-amber-50 text-amber-800 border border-amber-200 cursor-default'
-                : 'bg-peach-500 hover:bg-peach-600 active:scale-[0.98] text-white shadow-sm'
+                : 'bg-peach-500 hover:bg-peach-600 btn-green-glow active:scale-[0.98] text-white'
             } disabled:opacity-80`}
           >
             {isConnecting ? (

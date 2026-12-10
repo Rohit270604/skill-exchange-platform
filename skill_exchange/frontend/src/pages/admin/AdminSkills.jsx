@@ -13,12 +13,10 @@ export default function AdminSkills() {
   const [feedback, setFeedback] = useState(null);
   const [actionLoading, setActionLoading] = useState(false);
 
-  // Modal states
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState(null);
   const [skillToDeactivate, setSkillToDeactivate] = useState(null);
 
-  // Form states for Add / Edit
   const [formName, setFormName] = useState('');
   const [formCategory, setFormCategory] = useState('Programming');
   const [formDescription, setFormDescription] = useState('');
@@ -45,7 +43,6 @@ export default function AdminSkills() {
     fetchSkills();
   }, [fetchSkills]);
 
-  // Open Add Modal
   const openAddModal = () => {
     setFormName('');
     setFormCategory('Programming');
@@ -55,7 +52,6 @@ export default function AdminSkills() {
     setIsAddModalOpen(true);
   };
 
-  // Open Edit Modal
   const openEditModal = (skill) => {
     setEditingSkill(skill);
     setFormName(skill.name || '');
@@ -65,7 +61,6 @@ export default function AdminSkills() {
     setFormError('');
   };
 
-  // Handle Add Skill Submit
   const handleAddSkill = async (e) => {
     e.preventDefault();
     if (!formName.trim()) {
@@ -96,7 +91,6 @@ export default function AdminSkills() {
     }
   };
 
-  // Handle Edit Skill Submit
   const handleEditSkill = async (e) => {
     e.preventDefault();
     if (!formName.trim()) {
@@ -127,19 +121,16 @@ export default function AdminSkills() {
     }
   };
 
-  // Handle Deactivate / Reactivate
   const handleToggleActive = async (skill) => {
     try {
       setActionLoading(true);
       if (skill.is_active) {
-        // Deactivate via DELETE /api/admin/skills/{id}?deactivate_only=True
         await adminService.deleteOrDeactivateSkill(skill.id, true);
         setFeedback({
           type: 'success',
           message: `Skill "${skill.name}" has been deactivated.`,
         });
       } else {
-        // Reactivate via PUT /api/admin/skills/{id}
         await adminService.updateSkill(skill.id, { is_active: true });
         setFeedback({
           type: 'success',
@@ -159,7 +150,6 @@ export default function AdminSkills() {
     }
   };
 
-  // Filter skills
   const filteredSkills = skills.filter((s) => {
     const matchesSearch =
       !search.trim() ||
@@ -185,18 +175,17 @@ export default function AdminSkills() {
       title="Skill Catalog Management"
       subtitle="Add new skills, modify taxonomy categories, and manage skill availability"
     >
-      {/* Toast Feedback */}
       {feedback && (
         <div
-          className={`mb-6 p-4 rounded-xl text-sm flex items-center justify-between border ${
+          className={`mb-6 p-4 rounded-xl text-sm flex items-center justify-between border animate-fade-in ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              ? 'bg-peach-50 text-peach-900 border-peach-200'
               : 'bg-red-50 text-red-800 border-red-200'
           }`}
         >
           <div className="flex items-center space-x-2.5">
             {feedback.type === 'success' ? (
-              <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5 text-peach-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
             ) : (
@@ -204,7 +193,7 @@ export default function AdminSkills() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             )}
-            <span>{feedback.message}</span>
+            <span className="font-medium">{feedback.message}</span>
           </div>
           <button
             onClick={() => setFeedback(null)}
@@ -217,21 +206,21 @@ export default function AdminSkills() {
 
       {/* Top Action & Stat Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div className="flex items-center space-x-3 text-xs text-gray-500">
-          <span className="px-2.5 py-1 rounded-md bg-white border border-gray-200 font-semibold text-gray-800">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+          <span className="px-3 py-1 rounded-xl bg-white/90 border border-gray-200 font-semibold text-gray-800">
             Total: {skills.length}
           </span>
-          <span className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 font-semibold text-emerald-800">
+          <span className="px-3 py-1 rounded-xl bg-peach-50 border border-peach-200 font-semibold text-peach-800">
             Active: {activeCount}
           </span>
-          <span className="px-2.5 py-1 rounded-md bg-gray-100 border border-gray-200 font-semibold text-gray-700">
+          <span className="px-3 py-1 rounded-xl bg-gray-100 border border-gray-200 font-semibold text-gray-700">
             Deactivated: {inactiveCount}
           </span>
         </div>
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center space-x-2 px-4 py-2 bg-peach-600 hover:bg-peach-700 text-white text-sm font-semibold rounded-lg shadow-2xs transition-colors self-start sm:self-auto"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 bg-peach-500 hover:bg-peach-600 text-white text-sm font-semibold rounded-xl shadow-sm btn-green-glow transition-all self-start sm:self-auto"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
@@ -241,15 +230,14 @@ export default function AdminSkills() {
       </div>
 
       {/* Search & Category Filter Toolbar */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6 shadow-2xs space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-4">
-        {/* Search */}
+      <div className="glass-card rounded-2xl border border-gray-200/80 p-4 mb-6 shadow-glass space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-4">
         <div className="relative flex-1 max-w-sm">
           <input
             type="text"
             placeholder="Search skills by name or keyword..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+            className="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
           />
           <svg
             className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
@@ -269,15 +257,13 @@ export default function AdminSkills() {
           )}
         </div>
 
-        {/* Filters */}
         <div className="flex flex-wrap items-center gap-3">
-          {/* Category Dropdown */}
           <div className="flex items-center space-x-1.5 text-xs text-gray-600">
-            <span>Category:</span>
+            <span className="font-semibold">Category:</span>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="border border-gray-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-hidden"
+              className="border border-gray-300 rounded-xl px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-peach-500"
             >
               <option value="All">All Categories</option>
               {SKILL_CATEGORIES.map((cat) => (
@@ -288,15 +274,14 @@ export default function AdminSkills() {
             </select>
           </div>
 
-          {/* Status Segment */}
-          <div className="flex items-center space-x-1 border border-gray-200 bg-gray-50 p-1 rounded-lg text-xs font-medium">
+          <div className="flex items-center space-x-1 border border-gray-200 bg-white/80 p-1 rounded-xl text-xs font-medium">
             {['all', 'active', 'inactive'].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-2.5 py-1 rounded-md capitalize transition-colors ${
+                className={`px-2.5 py-1 rounded-lg capitalize transition-colors ${
                   statusFilter === st
-                    ? 'bg-white text-gray-900 shadow-2xs font-semibold'
+                    ? 'bg-peach-100 text-peach-900 shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -308,25 +293,25 @@ export default function AdminSkills() {
       </div>
 
       {/* Skills Table */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden">
+      <div className="glass-card rounded-2xl border border-gray-200/80 shadow-glass overflow-hidden">
         {loading ? (
           <div className="py-16 flex flex-col items-center justify-center">
             <LoadingSpinner message="Loading skills catalog..." size="md" />
           </div>
         ) : filteredSkills.length === 0 ? (
-          <div className="py-16 text-center">
-            <div className="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mx-auto mb-3">
+          <div className="py-14 text-center px-4">
+            <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <h3 className="text-sm font-semibold text-gray-900">No skills match the criteria</h3>
+            <h3 className="text-sm font-bold text-gray-900">No skills match the criteria</h3>
             <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
               Try adjusting your search query or category filters, or add a new skill to the catalog.
             </p>
             <button
               onClick={openAddModal}
-              className="mt-4 px-3.5 py-2 text-xs font-semibold text-white bg-peach-600 rounded-lg hover:bg-peach-700"
+              className="mt-4 px-4 py-2 text-xs font-semibold text-white bg-peach-500 rounded-xl hover:bg-peach-600"
             >
               Add New Skill
             </button>
@@ -334,41 +319,37 @@ export default function AdminSkills() {
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50/75">
-                <tr className="text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                  <th className="py-3 px-4">Skill Name</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4 hidden md:table-cell">Description</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+              <thead className="bg-peach-50/60">
+                <tr className="text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                  <th className="py-3.5 px-4">Skill Name</th>
+                  <th className="py-3.5 px-4">Category</th>
+                  <th className="py-3.5 px-4 hidden md:table-cell">Description</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {filteredSkills.map((s) => (
-                  <tr key={s.id} className="hover:bg-gray-50/60 transition-colors">
-                    {/* Name */}
+                  <tr key={s.id} className="hover:bg-peach-50/40 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-semibold text-gray-900">{s.name}</div>
                       <div className="text-[11px] text-gray-400 font-mono">ID: #{s.id}</div>
                     </td>
 
-                    {/* Category */}
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-md bg-purple-50 text-purple-700 border border-purple-200">
+                      <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-lg bg-peach-50 text-peach-800 border border-peach-200">
                         {s.category || 'General'}
                       </span>
                     </td>
 
-                    {/* Description */}
                     <td className="py-3 px-4 hidden md:table-cell text-xs text-gray-600 max-w-xs truncate">
                       {s.description || <span className="text-gray-400 italic">No description provided</span>}
                     </td>
 
-                    {/* Status */}
                     <td className="py-3 px-4">
                       {s.is_active ? (
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-peach-100 text-peach-800 border border-peach-200">
+                          <span className="w-1.5 h-1.5 rounded-full bg-peach-500"></span>
                           <span>Active</span>
                         </span>
                       ) : (
@@ -379,24 +360,21 @@ export default function AdminSkills() {
                       )}
                     </td>
 
-                    {/* Actions */}
                     <td className="py-3 px-4 text-right">
                       <div className="flex items-center justify-end space-x-2">
-                        {/* Edit Button */}
                         <button
                           onClick={() => openEditModal(s)}
-                          className="px-2.5 py-1 text-xs font-semibold text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-md transition-colors"
+                          className="px-2.5 py-1 text-xs font-semibold text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors"
                         >
                           Edit
                         </button>
 
-                        {/* Deactivate / Activate Button */}
                         <button
                           onClick={() => setSkillToDeactivate(s)}
-                          className={`px-2.5 py-1 text-xs font-semibold rounded-md border transition-colors ${
+                          className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors ${
                             s.is_active
                               ? 'text-amber-700 bg-amber-50 border-amber-200 hover:bg-amber-100'
-                              : 'text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
+                              : 'text-peach-700 bg-peach-50 border-peach-200 hover:bg-peach-100'
                           }`}
                         >
                           {s.is_active ? 'Deactivate' : 'Reactivate'}
@@ -410,8 +388,7 @@ export default function AdminSkills() {
           </div>
         )}
 
-        {/* Footer */}
-        <div className="bg-white border-t border-gray-200 px-4 py-3 text-xs text-gray-500 flex items-center justify-between">
+        <div className="bg-white/70 border-t border-gray-200/80 px-4 py-3 text-xs text-gray-500 flex items-center justify-between">
           <span>
             Showing <strong className="text-gray-800">{filteredSkills.length}</strong> of{' '}
             <strong className="text-gray-800">{skills.length}</strong> catalog skills
@@ -420,24 +397,22 @@ export default function AdminSkills() {
         </div>
       </div>
 
-      {/* =====================================================================
-          ADD SKILL MODAL
-      ====================================================================== */}
+      {/* ADD SKILL MODAL */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
-              <h3 className="text-lg font-bold text-gray-900">Add New Master Skill</h3>
+              <h3 className="text-lg font-display font-bold text-gray-900">Add New Master Skill</h3>
               <button
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 text-sm"
+                className="text-gray-400 hover:text-gray-600 text-sm p-1 rounded-lg hover:bg-gray-100"
               >
                 &times;
               </button>
             </div>
 
             {formError && (
-              <div className="p-3 mb-4 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs">
+              <div className="p-3 mb-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs">
                 {formError}
               </div>
             )}
@@ -453,7 +428,7 @@ export default function AdminSkills() {
                   placeholder="e.g. Kotlin, Machine Learning, UI Design"
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
                 />
               </div>
 
@@ -464,7 +439,7 @@ export default function AdminSkills() {
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500 bg-white"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500 bg-white"
                 >
                   {SKILL_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -483,7 +458,7 @@ export default function AdminSkills() {
                   placeholder="Short description of this skill or domain..."
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
                 />
               </div>
 
@@ -504,14 +479,14 @@ export default function AdminSkills() {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                  className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-peach-600 hover:bg-peach-700 rounded-lg shadow-2xs"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl shadow-sm"
                 >
                   {actionLoading ? 'Creating...' : 'Create Skill'}
                 </button>
@@ -521,24 +496,22 @@ export default function AdminSkills() {
         </div>
       )}
 
-      {/* =====================================================================
-          EDIT SKILL MODAL
-      ====================================================================== */}
+      {/* EDIT SKILL MODAL */}
       {editingSkill && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
-              <h3 className="text-lg font-bold text-gray-900">Edit Skill #{editingSkill.id}</h3>
+              <h3 className="text-lg font-display font-bold text-gray-900">Edit Skill #{editingSkill.id}</h3>
               <button
                 onClick={() => setEditingSkill(null)}
-                className="text-gray-400 hover:text-gray-600 text-sm"
+                className="text-gray-400 hover:text-gray-600 text-sm p-1 rounded-lg hover:bg-gray-100"
               >
                 &times;
               </button>
             </div>
 
             {formError && (
-              <div className="p-3 mb-4 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs">
+              <div className="p-3 mb-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs">
                 {formError}
               </div>
             )}
@@ -553,7 +526,7 @@ export default function AdminSkills() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
                 />
               </div>
 
@@ -564,7 +537,7 @@ export default function AdminSkills() {
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500 bg-white"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500 bg-white"
                 >
                   {SKILL_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -582,7 +555,7 @@ export default function AdminSkills() {
                   rows={3}
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+                  className="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
                 />
               </div>
 
@@ -603,14 +576,14 @@ export default function AdminSkills() {
                 <button
                   type="button"
                   onClick={() => setEditingSkill(null)}
-                  className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                  className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-peach-600 hover:bg-peach-700 rounded-lg shadow-2xs"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl shadow-sm"
                 >
                   {actionLoading ? 'Saving...' : 'Save Changes'}
                 </button>
@@ -620,14 +593,12 @@ export default function AdminSkills() {
         </div>
       )}
 
-      {/* =====================================================================
-          DEACTIVATE / REACTIVATE CONFIRMATION MODAL
-      ====================================================================== */}
+      {/* DEACTIVATE / REACTIVATE CONFIRMATION MODAL */}
       {skillToDeactivate && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
-            <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 ${
-              skillToDeactivate.is_active ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
+            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${
+              skillToDeactivate.is_active ? 'bg-amber-100 text-amber-600' : 'bg-peach-100 text-peach-700'
             }`}>
               {skillToDeactivate.is_active ? (
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -640,7 +611,7 @@ export default function AdminSkills() {
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-gray-900 mb-2">
+            <h3 className="text-lg font-display font-bold text-gray-900 mb-2">
               {skillToDeactivate.is_active
                 ? `Deactivate "${skillToDeactivate.name}"?`
                 : `Reactivate "${skillToDeactivate.name}"?`}
@@ -655,17 +626,17 @@ export default function AdminSkills() {
             <div className="flex items-center justify-end space-x-3">
               <button
                 onClick={() => setSkillToDeactivate(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleToggleActive(skillToDeactivate)}
                 disabled={actionLoading}
-                className={`px-4 py-2 text-xs font-semibold text-white rounded-lg transition-colors ${
+                className={`px-4 py-2 text-xs font-semibold text-white rounded-xl transition-colors ${
                   skillToDeactivate.is_active
                     ? 'bg-amber-600 hover:bg-amber-700'
-                    : 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-peach-500 hover:bg-peach-600'
                 }`}
               >
                 {actionLoading
@@ -681,4 +652,3 @@ export default function AdminSkills() {
     </AdminLayout>
   );
 }
-

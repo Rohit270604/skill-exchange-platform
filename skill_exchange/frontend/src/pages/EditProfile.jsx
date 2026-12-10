@@ -130,14 +130,14 @@ export default function EditProfile() {
 
   if (initialLoading) {
     return (
-      <div className="flex-1 flex items-center justify-center p-6 bg-[#f8f9fa] min-h-[60vh]">
+      <div className="flex-1 flex items-center justify-center p-6 min-h-[60vh]">
         <LoadingSpinner message="Loading your profile editor..." size="lg" />
       </div>
     );
   }
 
   return (
-    <div className="flex-1 bg-[#f8f9fa] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="flex-1 py-6 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
@@ -150,7 +150,7 @@ export default function EditProfile() {
               </svg>
               <span>Back to My Profile</span>
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-gray-900 tracking-tight mt-1">
               Edit Your Profile
             </h1>
             <p className="text-sm text-gray-600 mt-0.5">
@@ -162,7 +162,7 @@ export default function EditProfile() {
         {error && <ErrorMessage error={error} />}
 
         {successMessage && (
-          <div className="rounded-xl bg-peach-50 border border-peach-200 p-4 text-peach-900 shadow-sm flex items-center space-x-3">
+          <div className="rounded-xl bg-peach-50 border border-peach-200 p-4 text-peach-900 shadow-sm flex items-center space-x-3 animate-fade-in">
             <svg className="w-5 h-5 text-peach-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -172,17 +172,17 @@ export default function EditProfile() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+          className="glass-card border border-gray-200/80 rounded-2xl p-6 sm:p-8 shadow-glass space-y-6"
         >
-          <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#f8f9fa] border border-gray-200">
+          <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#f8f9fa]/90 border border-gray-200/80">
             <Avatar
               src={formData.profile_photo_url}
               name={formData.name || 'User'}
               size="lg"
-              className="ring-2 ring-peach-500/40"
+              className="ring-2 ring-peach-200"
             />
             <div className="flex-1 text-center sm:text-left space-y-1">
-              <h3 className="text-sm font-semibold text-gray-900">Profile Photo Preview</h3>
+              <h3 className="text-sm font-bold text-gray-900">Profile Photo Preview</h3>
               <p className="text-xs text-gray-500">
                 Paste a public image URL below to update your avatar. If blank, initials will be used.
               </p>
@@ -287,7 +287,7 @@ export default function EditProfile() {
             helperText="What you hope to learn through skill exchange proposals."
           />
 
-          <div className="p-4 rounded-xl bg-[#f8f9fa] border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-peach-50/70 border border-peach-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-peach-100 text-peach-700 flex items-center justify-center flex-shrink-0">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -301,18 +301,18 @@ export default function EditProfile() {
             </div>
             <Link
               to="/profile"
-              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-peach-700 hover:bg-peach-50 border border-peach-200 shadow-sm transition-colors whitespace-nowrap"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-peach-700 hover:bg-peach-100 border border-peach-200 shadow-2xs transition-colors whitespace-nowrap"
             >
-              Go to Skills →
+              Go to Skills &rarr;
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <div className="pt-4 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-end gap-3">
             <button
               type="button"
               onClick={() => navigate('/profile')}
               disabled={submitting}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 transition-colors"
             >
               Cancel
             </button>
@@ -321,7 +321,7 @@ export default function EditProfile() {
               type="submit"
               id="save-profile-btn"
               disabled={submitting}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 focus:ring-4 focus:ring-peach-500/20 shadow-sm transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-[1.01]"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 focus:ring-4 focus:ring-peach-500/20 shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>
@@ -342,7 +342,6 @@ export default function EditProfile() {
             </button>
           </div>
         </form>
-
       </div>
     </div>
   );

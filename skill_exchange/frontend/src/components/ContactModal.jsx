@@ -38,7 +38,7 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
   return (
     <div
       id="contact-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm animate-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -47,7 +47,7 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden"
+        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden animate-modal-in"
       >
         <div className="absolute top-0 right-0 w-48 h-48 bg-peach-500/10 rounded-full blur-3xl pointer-events-none -mr-12 -mt-12" />
 

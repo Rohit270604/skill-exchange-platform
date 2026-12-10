@@ -1,10 +1,10 @@
 import React from 'react';
 
 const PROFICIENCY_COLORS = {
-  Beginner: 'bg-sky-50 text-sky-800 border-sky-200',
-  Intermediate: 'bg-peach-100 text-peach-800 border-peach-300 font-semibold',
-  Advanced: 'bg-purple-50 text-purple-800 border-purple-200',
-  Expert: 'bg-amber-50 text-amber-800 border-amber-200',
+  Beginner: 'bg-gray-100 text-gray-700 border-gray-200',
+  Intermediate: 'bg-peach-100 text-peach-800 border-peach-200 font-semibold',
+  Advanced: 'bg-peach-500 text-white border-peach-600 font-semibold',
+  Expert: 'bg-peach-700 text-white border-peach-800 font-semibold',
 };
 
 export default function SkillBadge({

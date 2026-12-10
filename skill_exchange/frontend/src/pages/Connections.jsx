@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import connectionService from '../services/connectionService';
 import Avatar from '../components/Avatar';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { SkeletonList } from '../components/SkeletonCard';
 import ContactModal from '../components/ContactModal';
 import ScheduleSessionModal from '../components/ScheduleSessionModal';
 
@@ -30,7 +30,7 @@ function StatusPill({ status }) {
   }
   if (status === 'accepted') {
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-peach-50 text-peach-800 border border-peach-200">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-200">
         <svg className="w-3 h-3 mr-1 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
         </svg>
@@ -71,15 +71,15 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
   return (
     <div
       id={cardId}
-      className="bg-white border border-gray-200 hover:border-peach-400 rounded-2xl p-5 sm:p-6 shadow-sm transition-all flex flex-col md:flex-row md:items-center justify-between gap-5"
+      className="glass-card border border-gray-200/80 hover:border-peach-300 rounded-2xl p-5 sm:p-6 shadow-glass hover:shadow-md transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-5"
     >
       <div className="flex items-start gap-4 flex-1 min-w-0">
         <Link to={`/users/${partnerId}`} className="flex-shrink-0 group">
           <Avatar
             src={partner.profile_photo_url}
             name={partnerName}
-            size="lg"
-            className="ring-2 ring-gray-100 group-hover:ring-peach-500/40 transition-all"
+            size="md"
+            className="ring-2 ring-peach-100 group-hover:ring-peach-400 transition-all"
           />
         </Link>
 
@@ -88,7 +88,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
             <Link
               to={`/users/${partnerId}`}
               id={nameId}
-              className="text-base font-bold text-gray-900 hover:text-peach-700 transition-colors tracking-tight truncate"
+              className="text-base font-display font-bold text-gray-900 hover:text-peach-700 transition-colors tracking-tight truncate"
             >
               {partnerName}
             </Link>
@@ -103,11 +103,11 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
           )}
 
           {req.message ? (
-            <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-3 text-xs text-gray-700 italic leading-relaxed flex items-start gap-2 shadow-inner">
+            <div className="bg-[#f8f9fa]/90 border border-gray-200/80 rounded-xl p-3 text-xs text-gray-700 italic leading-relaxed flex items-start gap-2">
               <svg className="w-4 h-4 text-peach-600 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
               </svg>
-              <span>"{req.message}"</span>
+              <span>&ldquo;{req.message}&rdquo;</span>
             </div>
           ) : (
             <span className="text-xs text-gray-400 italic block">
@@ -117,11 +117,11 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-200">
+      <div className="flex flex-wrap items-center gap-2 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-200/70">
         <Link
           to={`/users/${partnerId}`}
           id={profileLinkId}
-          className="px-3.5 py-2 text-xs font-semibold rounded-xl text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
+          className="px-3.5 py-2 text-xs font-semibold rounded-xl text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 shadow-2xs transition-colors"
         >
           View Profile
         </Link>
@@ -133,7 +133,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
               id={`accept-request-${req.id}`}
               onClick={() => onAccept(req.id, partnerName)}
               disabled={isBusy}
-              className="px-4 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm active:scale-[0.98] transition-all disabled:opacity-50 flex items-center space-x-1.5"
+              className="px-4 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow active:scale-[0.98] transition-all disabled:opacity-50 flex items-center space-x-1.5"
             >
               {isBusy ? (
                 <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
@@ -152,7 +152,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
               id={`reject-request-${req.id}`}
               onClick={() => onReject(req.id, partnerName)}
               disabled={isBusy}
-              className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-gray-100 hover:bg-red-50 border border-gray-200 hover:border-red-200 transition-colors disabled:opacity-50"
+              className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 transition-colors disabled:opacity-50"
             >
               Reject
             </button>
@@ -165,7 +165,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
             id={`cancel-request-${req.id}`}
             onClick={() => onCancel(req.id, partnerName)}
             disabled={isBusy}
-            className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-gray-100 hover:bg-red-50 border border-gray-200 hover:border-red-200 transition-colors disabled:opacity-50 flex items-center space-x-1.5"
+            className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 transition-colors disabled:opacity-50 flex items-center space-x-1.5"
           >
             {isBusy && (
               <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
@@ -178,12 +178,12 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
         )}
 
         {req.status === 'accepted' && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               id={contactBtnId}
               onClick={() => onContact(partner, req)}
-              className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm transition-all flex items-center space-x-1.5"
+              className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow transition-all flex items-center space-x-1.5"
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -194,9 +194,9 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
               type="button"
               id={`schedule-session-${req.id}`}
               onClick={() => onSchedule(req.id, partner)}
-              className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition-all flex items-center space-x-1.5"
+              className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-800 border border-peach-200 shadow-2xs transition-all flex items-center space-x-1.5"
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span>Schedule Session</span>
@@ -210,7 +210,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
 
 function ConnectedCard({ req, partner, onContact, onSchedule }) {
   return (
-    <div className="bg-white border border-gray-200 hover:border-peach-400 rounded-2xl p-5 shadow-sm transition-all flex items-start justify-between gap-4">
+    <div className="glass-card border border-gray-200/80 hover:border-peach-300 rounded-2xl p-5 shadow-glass hover:shadow-md transition-all duration-200 flex items-start justify-between gap-4">
       <div className="flex items-center gap-3.5 min-w-0">
         <Avatar
           src={partner.profile_photo_url}
@@ -221,12 +221,12 @@ function ConnectedCard({ req, partner, onContact, onSchedule }) {
         <div className="min-w-0">
           <Link
             to={`/users/${partner.id}`}
-            className="text-sm font-bold text-gray-900 hover:text-peach-700 transition-colors block truncate"
+            className="text-sm font-display font-bold text-gray-900 hover:text-peach-700 transition-colors block truncate"
           >
             {partner.name}
           </Link>
           <span className="text-xs text-gray-500 block truncate">{partner.email}</span>
-          <span className="text-[11px] text-gray-400 block mt-0.5">
+          <span className="inline-flex items-center text-[11px] text-peach-700 font-medium mt-1">
             Connected {formatDate(req.updated_at || req.created_at)}
           </span>
         </div>
@@ -237,9 +237,9 @@ function ConnectedCard({ req, partner, onContact, onSchedule }) {
           type="button"
           id={`schedule-connected-${req.id}`}
           onClick={() => onSchedule(req.id, partner)}
-          className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-sm transition-colors flex items-center space-x-1"
+          className="px-3 py-1.5 rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-800 border border-peach-200 text-xs font-semibold shadow-2xs transition-colors flex items-center justify-center space-x-1"
         >
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span>Live Session</span>
@@ -247,7 +247,7 @@ function ConnectedCard({ req, partner, onContact, onSchedule }) {
         <button
           type="button"
           onClick={() => onContact(partner, req)}
-          className="px-3 py-1.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-semibold shadow-sm transition-colors flex items-center space-x-1"
+          className="px-3 py-1.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-semibold shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-1"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -256,7 +256,7 @@ function ConnectedCard({ req, partner, onContact, onSchedule }) {
         </button>
         <Link
           to={`/users/${partner.id}`}
-          className="px-3 py-1 text-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-900 text-[11px] font-medium border border-gray-200 transition-colors"
+          className="px-3 py-1 text-center rounded-xl bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 text-[11px] font-medium border border-gray-200 transition-colors"
         >
           Profile
         </Link>
@@ -392,13 +392,12 @@ export default function Connections() {
   const totalAcceptedCount = acceptedReceived.length + acceptedSent.length;
 
   return (
-    <div className="flex-1 bg-[#f8f9fa] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="flex-1 py-6 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-6xl mx-auto space-y-6">
-
         {toastMessage && (
           <div
             id="connections-toast"
-            className={`rounded-xl p-4 text-sm font-semibold flex items-center justify-between gap-3 shadow-sm animate-fade-in ${
+            className={`rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 shadow-sm animate-fade-in ${
               toastType === 'error'
                 ? 'bg-red-50 border border-red-200 text-red-800'
                 : 'bg-peach-50 border border-peach-200 text-peach-900'
@@ -415,6 +414,7 @@ export default function Connections() {
             <button
               onClick={() => setToastMessage('')}
               className="p-1 rounded-lg hover:bg-black/5 transition-colors"
+              aria-label="Dismiss notification"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -423,20 +423,21 @@ export default function Connections() {
           </div>
         )}
 
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="relative z-10 space-y-1.5">
+        {/* Header Banner */}
+        <div className="glass-card border border-gray-200/80 rounded-2xl p-6 shadow-glass relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="relative z-10 space-y-1">
             <div className="flex items-center gap-2.5">
-              <span className="p-2 rounded-xl bg-peach-100 text-peach-700">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span className="p-2 rounded-xl bg-peach-100 text-peach-700 border border-peach-200/70">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-display font-extrabold text-gray-900 tracking-tight">
                 Connection Requests
               </h1>
             </div>
-            <p className="text-sm text-gray-600">
-              Manage incoming invitations, track outgoing requests, and reach out to your connections.
+            <p className="text-xs sm:text-sm text-gray-600">
+              Manage incoming invitations, track outgoing requests, and reach out to connected peers.
             </p>
           </div>
 
@@ -446,7 +447,7 @@ export default function Connections() {
               id="refresh-connections-btn"
               onClick={fetchAllConnections}
               disabled={loading}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 hover:text-gray-900 border border-gray-200 transition-colors disabled:opacity-50"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white hover:bg-peach-50 text-gray-700 hover:text-peach-700 border border-gray-200 hover:border-peach-300 shadow-2xs transition-all disabled:opacity-50"
             >
               <svg
                 className={`w-4 h-4 text-peach-600 ${loading ? 'animate-spin' : ''}`}
@@ -460,15 +461,16 @@ export default function Connections() {
             </button>
             <Link
               to="/dashboard"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm transition-all hover:scale-[1.02]"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow transition-all"
             >
               <span>Explore Members</span>
             </Link>
           </div>
         </div>
 
-        <div className="border-b border-gray-200 flex flex-wrap items-center justify-between gap-4">
-          <nav className="flex space-x-2 sm:space-x-4" aria-label="Tabs">
+        {/* Tabs & Status Filter */}
+        <div className="glass-card border border-gray-200/80 rounded-2xl p-2 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <nav className="flex flex-wrap gap-1.5" aria-label="Tabs">
             <button
               type="button"
               id="tab-received-requests"
@@ -476,15 +478,15 @@ export default function Connections() {
                 setActiveTab('received');
                 setStatusFilter('all');
               }}
-              className={`pb-3 px-3 sm:px-4 text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'received'
-                  ? 'border-peach-500 text-peach-700'
-                  : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300'
+                  ? 'bg-peach-100 text-peach-900 border border-peach-200 shadow-2xs'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
               <span>Received Requests</span>
               {pendingReceivedCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-peach-500 text-white shadow-sm">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-peach-500 text-white">
                   {pendingReceivedCount}
                 </span>
               ) : (
@@ -501,15 +503,15 @@ export default function Connections() {
                 setActiveTab('sent');
                 setStatusFilter('all');
               }}
-              className={`pb-3 px-3 sm:px-4 text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'sent'
-                  ? 'border-peach-500 text-peach-700'
-                  : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300'
+                  ? 'bg-peach-100 text-peach-900 border border-peach-200 shadow-2xs'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
               <span>Sent Requests</span>
               {pendingSentCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
                   {pendingSentCount}
                 </span>
               ) : (
@@ -526,10 +528,10 @@ export default function Connections() {
                 setActiveTab('connected');
                 setStatusFilter('all');
               }}
-              className={`pb-3 px-3 sm:px-4 text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
+              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-2 ${
                 activeTab === 'connected'
-                  ? 'border-peach-500 text-peach-700'
-                  : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300'
+                  ? 'bg-peach-100 text-peach-900 border border-peach-200 shadow-2xs'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
               <span>My Connections</span>
@@ -540,8 +542,8 @@ export default function Connections() {
           </nav>
 
           {activeTab !== 'connected' && (
-            <div className="flex items-center gap-1.5 pb-2">
-              <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-1">
+            <div className="flex flex-wrap items-center gap-1.5 px-1">
+              <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mr-1">
                 Filter:
               </span>
               {['all', 'pending', 'accepted', 'rejected'].map((st) => (
@@ -552,7 +554,7 @@ export default function Connections() {
                   onClick={() => setStatusFilter(st)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition-all ${
                     statusFilter === st
-                      ? 'bg-peach-500 text-white shadow-sm'
+                      ? 'bg-peach-500 text-white shadow-2xs'
                       : 'bg-white text-gray-600 hover:text-gray-900 hover:bg-gray-100 border border-gray-200'
                   }`}
                 >
@@ -579,8 +581,8 @@ export default function Connections() {
         )}
 
         {loading && (
-          <div id="connections-loading" className="py-16 bg-white rounded-2xl border border-gray-200 shadow-sm">
-            <LoadingSpinner message="Loading connection requests..." size="lg" />
+          <div id="connections-loading">
+            <SkeletonList count={3} />
           </div>
         )}
 
@@ -589,22 +591,22 @@ export default function Connections() {
             {filteredReceived.length === 0 ? (
               <div
                 id="no-received-requests"
-                className="bg-white border border-gray-200 rounded-2xl p-12 text-center space-y-4 shadow-sm"
+                className="glass-card border border-dashed border-gray-300 rounded-2xl p-8 text-center space-y-3 shadow-glass"
               >
-                <div className="w-16 h-16 rounded-full bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">No Received Requests</h3>
-                <p className="text-sm text-gray-600 max-w-md mx-auto">
+                <h3 className="text-base font-bold text-gray-900">No Received Requests</h3>
+                <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto">
                   {statusFilter === 'all'
-                    ? "You haven't received any connection requests yet. Keep your profile updated so other members can find and connect with you!"
+                    ? "You haven't received any connection requests yet. Keep your profile updated so members can find you."
                     : `No received requests found with status "${statusFilter}".`}
                 </p>
                 <Link
                   to="/profile/edit"
-                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-peach-700 bg-peach-50 hover:bg-peach-100 border border-peach-200 shadow-sm transition-colors"
+                  className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-peach-700 bg-peach-50 hover:bg-peach-100 border border-peach-200 transition-colors"
                 >
                   <span>Update Your Profile & Skills</span>
                 </Link>
@@ -633,17 +635,17 @@ export default function Connections() {
             {filteredSent.length === 0 ? (
               <div
                 id="no-sent-requests"
-                className="bg-white border border-gray-200 rounded-2xl p-12 text-center space-y-4 shadow-sm"
+                className="glass-card border border-dashed border-gray-300 rounded-2xl p-8 text-center space-y-3 shadow-glass"
               >
-                <div className="w-16 h-16 rounded-full bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">No Sent Requests</h3>
-                <p className="text-sm text-gray-600 max-w-md mx-auto">
+                <h3 className="text-base font-bold text-gray-900">No Sent Requests</h3>
+                <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto">
                   {statusFilter === 'all'
-                    ? "You haven't sent any connection requests yet. Explore recommended members on your dashboard to start connecting!"
+                    ? "You haven't sent any connection requests yet. Explore recommended members on your dashboard."
                     : `No sent requests found with status "${statusFilter}".`}
                 </p>
                 <Link
@@ -676,20 +678,20 @@ export default function Connections() {
             {totalAcceptedCount === 0 ? (
               <div
                 id="no-accepted-connections"
-                className="bg-white border border-gray-200 rounded-2xl p-12 text-center space-y-4 shadow-sm"
+                className="glass-card border border-dashed border-gray-300 rounded-2xl p-8 text-center space-y-3 shadow-glass"
               >
-                <div className="w-16 h-16 rounded-full bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">No Connected Members Yet</h3>
-                <p className="text-sm text-gray-600 max-w-md mx-auto">
-                  When you accept requests or your sent requests are accepted, your connected members will appear here with direct contact details.
+                <h3 className="text-base font-bold text-gray-900">No Connected Members Yet</h3>
+                <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto">
+                  When requests are accepted, your connected members appear here with direct contact and session scheduling.
                 </p>
                 <button
                   onClick={() => setActiveTab('received')}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-peach-700 bg-peach-50 hover:bg-peach-100 border border-peach-200 shadow-sm transition-colors"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-peach-700 bg-peach-50 hover:bg-peach-100 border border-peach-200 transition-colors"
                 >
                   Check Pending Received Requests
                 </button>
@@ -733,7 +735,6 @@ export default function Connections() {
             )}
           </section>
         )}
-
       </div>
 
       <ContactModal

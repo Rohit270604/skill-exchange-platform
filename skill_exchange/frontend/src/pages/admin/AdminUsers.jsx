@@ -18,13 +18,11 @@ export default function AdminUsers() {
   const [actionLoading, setActionLoading] = useState(false);
   const [feedback, setFeedback] = useState(null); // { type: 'success' | 'error', message: '' }
 
-  // Modal states
   const [viewingUser, setViewingUser] = useState(null);
   const [userModalLoading, setUserModalLoading] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
   const [userToBlock, setUserToBlock] = useState(null);
 
-  // Fetch users list
   const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
@@ -51,7 +49,6 @@ export default function AdminUsers() {
     fetchUsers();
   }, [fetchUsers]);
 
-  // Handle search submission or clear
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setPage(1);
@@ -64,11 +61,10 @@ export default function AdminUsers() {
     setPage(1);
   };
 
-  // View User Details
   const handleViewUser = async (userId) => {
     try {
       setUserModalLoading(true);
-      setViewingUser({ id: userId }); // temporary placeholder
+      setViewingUser({ id: userId });
       const detailedUser = await adminService.getUserById(userId);
       setViewingUser(detailedUser);
     } catch (err) {
@@ -83,7 +79,6 @@ export default function AdminUsers() {
     }
   };
 
-  // Block / Unblock User
   const handleConfirmBlockToggle = async (targetUser) => {
     try {
       setActionLoading(true);
@@ -116,7 +111,6 @@ export default function AdminUsers() {
     }
   };
 
-  // Delete User
   const handleConfirmDelete = async () => {
     if (!userToDelete) return;
     try {
@@ -142,7 +136,6 @@ export default function AdminUsers() {
     }
   };
 
-  // Client-side filtering by status tab if desired
   const filteredUsers = users.filter((u) => {
     if (statusFilter === 'active') return u.is_active && !u.is_blocked;
     if (statusFilter === 'blocked') return u.is_blocked;
@@ -155,18 +148,17 @@ export default function AdminUsers() {
       title="User Management"
       subtitle="Search, view profiles, manage access permissions, and remove accounts"
     >
-      {/* Toast Feedback */}
       {feedback && (
         <div
-          className={`mb-6 p-4 rounded-xl text-sm flex items-center justify-between border ${
+          className={`mb-6 p-4 rounded-xl text-sm flex items-center justify-between border animate-fade-in ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              ? 'bg-peach-50 text-peach-900 border-peach-200'
               : 'bg-red-50 text-red-800 border-red-200'
           }`}
         >
           <div className="flex items-center space-x-2.5">
             {feedback.type === 'success' ? (
-              <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5 text-peach-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
             ) : (
@@ -174,7 +166,7 @@ export default function AdminUsers() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             )}
-            <span>{feedback.message}</span>
+            <span className="font-medium">{feedback.message}</span>
           </div>
           <button
             onClick={() => setFeedback(null)}
@@ -186,9 +178,8 @@ export default function AdminUsers() {
       )}
 
       {/* Search & Filter Toolbar */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4 mb-6 shadow-2xs">
+      <div className="glass-card rounded-2xl border border-gray-200/80 p-4 mb-6 shadow-glass">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          {/* Search Form */}
           <form onSubmit={handleSearchSubmit} className="flex-1 max-w-md flex items-center space-x-2">
             <div className="relative flex-1">
               <input
@@ -196,7 +187,7 @@ export default function AdminUsers() {
                 placeholder="Search by name or email..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-peach-500 focus:border-peach-500"
+                className="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-peach-500/20 focus:border-peach-500"
               />
               <svg
                 className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"
@@ -218,21 +209,20 @@ export default function AdminUsers() {
             </div>
             <button
               type="submit"
-              className="px-3.5 py-2 text-sm font-semibold text-white bg-peach-600 hover:bg-peach-700 rounded-lg shadow-2xs transition-colors shrink-0"
+              className="px-4 py-2 text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl shadow-sm btn-green-glow transition-all shrink-0"
             >
               Search
             </button>
           </form>
 
-          {/* Status Tabs */}
-          <div className="flex items-center space-x-1 border border-gray-200 bg-gray-50 p-1 rounded-lg text-xs font-medium self-start sm:self-auto">
+          <div className="flex flex-wrap items-center space-x-1 border border-gray-200 bg-white/80 p-1 rounded-xl text-xs font-medium self-start sm:self-auto">
             {['all', 'active', 'blocked', 'inactive'].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-md capitalize transition-colors ${
+                className={`px-3 py-1.5 rounded-lg capitalize transition-colors ${
                   statusFilter === st
-                    ? 'bg-white text-gray-900 shadow-2xs font-semibold'
+                    ? 'bg-peach-100 text-peach-900 shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -245,7 +235,7 @@ export default function AdminUsers() {
         {search && (
           <div className="mt-3 text-xs text-gray-500 flex items-center space-x-2">
             <span>Showing results matching &ldquo;<strong>{search}</strong>&rdquo;</span>
-            <button onClick={handleClearSearch} className="text-peach-600 hover:underline">
+            <button onClick={handleClearSearch} className="text-peach-700 font-semibold hover:underline">
               Clear filter
             </button>
           </div>
@@ -253,19 +243,19 @@ export default function AdminUsers() {
       </div>
 
       {/* Users Data Table */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden mb-6">
+      <div className="glass-card rounded-2xl border border-gray-200/80 shadow-glass overflow-hidden mb-6">
         {loading ? (
           <div className="py-16 flex flex-col items-center justify-center">
             <LoadingSpinner message="Loading user directory..." size="md" />
           </div>
         ) : filteredUsers.length === 0 ? (
-          <div className="py-16 text-center">
-            <div className="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3">
+          <div className="py-14 text-center px-4">
+            <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto mb-3">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
             </div>
-            <h3 className="text-sm font-semibold text-gray-900">No users found</h3>
+            <h3 className="text-sm font-bold text-gray-900">No users found</h3>
             <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
               {search
                 ? `No user accounts match the search "${search}". Try different terms.`
@@ -274,7 +264,7 @@ export default function AdminUsers() {
             {search && (
               <button
                 onClick={handleClearSearch}
-                className="mt-3 px-3 py-1.5 text-xs font-semibold text-peach-700 bg-peach-50 rounded-lg hover:bg-peach-100"
+                className="mt-3 px-3.5 py-1.5 text-xs font-semibold text-peach-700 bg-peach-50 rounded-xl hover:bg-peach-100 border border-peach-200"
               >
                 Reset Search
               </button>
@@ -283,32 +273,31 @@ export default function AdminUsers() {
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50/75">
-                <tr className="text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                  <th className="py-3 px-4">User</th>
-                  <th className="py-3 px-4">Role</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 hidden md:table-cell">Phone</th>
-                  <th className="py-3 px-4 hidden lg:table-cell">Joined</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+              <thead className="bg-peach-50/60">
+                <tr className="text-left text-xs font-bold text-gray-600 uppercase tracking-wider">
+                  <th className="py-3.5 px-4">User</th>
+                  <th className="py-3.5 px-4">Role</th>
+                  <th className="py-3.5 px-4">Status</th>
+                  <th className="py-3.5 px-4 hidden md:table-cell">Phone</th>
+                  <th className="py-3.5 px-4 hidden lg:table-cell">Joined</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {filteredUsers.map((u) => {
                   const isCurrentAdmin = u.id === currentAdmin?.id;
                   return (
-                    <tr key={u.id} className="hover:bg-gray-50/60 transition-colors">
-                      {/* Name & Email with Avatar */}
+                    <tr key={u.id} className="hover:bg-peach-50/40 transition-colors">
                       <td className="py-3 px-4">
                         <div className="flex items-center space-x-3">
-                          <div className="w-9 h-9 rounded-full bg-peach-100 text-peach-700 font-bold flex items-center justify-center text-sm shrink-0 border border-peach-200">
+                          <div className="w-9 h-9 rounded-xl bg-peach-100 text-peach-700 font-bold flex items-center justify-center text-sm shrink-0 border border-peach-200">
                             {u.name ? u.name.charAt(0).toUpperCase() : 'U'}
                           </div>
                           <div className="min-w-0">
                             <div className="font-semibold text-gray-900 truncate flex items-center space-x-1.5">
                               <span>{u.name}</span>
                               {isCurrentAdmin && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800">
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-peach-100 text-peach-800 border border-peach-200">
                                   You
                                 </span>
                               )}
@@ -318,20 +307,18 @@ export default function AdminUsers() {
                         </div>
                       </td>
 
-                      {/* Role */}
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 text-xs font-semibold rounded-full capitalize ${
+                          className={`inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-full capitalize ${
                             u.role === 'admin'
-                              ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                              : 'bg-blue-100 text-blue-800 border border-blue-200'
+                              ? 'bg-peach-100 text-peach-800 border border-peach-200'
+                              : 'bg-gray-100 text-gray-700 border border-gray-200'
                           }`}
                         >
                           {u.role}
                         </span>
                       </td>
 
-                      {/* Status */}
                       <td className="py-3 px-4">
                         {u.is_blocked ? (
                           <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-red-100 text-red-800 border border-red-200">
@@ -339,8 +326,8 @@ export default function AdminUsers() {
                             <span>Blocked</span>
                           </span>
                         ) : u.is_active ? (
-                          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                          <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-peach-100 text-peach-800 border border-peach-200">
+                            <span className="w-1.5 h-1.5 rounded-full bg-peach-500"></span>
                             <span>Active</span>
                           </span>
                         ) : (
@@ -351,23 +338,19 @@ export default function AdminUsers() {
                         )}
                       </td>
 
-                      {/* Phone */}
                       <td className="py-3 px-4 hidden md:table-cell text-xs text-gray-600">
                         {u.phone || <span className="text-gray-400 italic">Not set</span>}
                       </td>
 
-                      {/* Joined Date */}
                       <td className="py-3 px-4 hidden lg:table-cell text-xs text-gray-500">
                         {u.created_at ? new Date(u.created_at).toLocaleDateString() : 'N/A'}
                       </td>
 
-                      {/* Actions */}
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end space-x-1.5">
-                          {/* View */}
                           <button
                             onClick={() => handleViewUser(u.id)}
-                            className="p-1.5 text-gray-600 hover:text-peach-700 hover:bg-peach-50 rounded-md transition-colors"
+                            className="p-1.5 text-gray-600 hover:text-peach-700 hover:bg-peach-50 rounded-lg transition-colors"
                             title="View User Details"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -376,15 +359,14 @@ export default function AdminUsers() {
                             </svg>
                           </button>
 
-                          {/* Block / Unblock */}
                           <button
                             onClick={() => setUserToBlock(u)}
                             disabled={isCurrentAdmin}
-                            className={`p-1.5 rounded-md transition-colors ${
+                            className={`p-1.5 rounded-lg transition-colors ${
                               isCurrentAdmin
                                 ? 'text-gray-300 cursor-not-allowed'
                                 : u.is_blocked
-                                ? 'text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50'
+                                ? 'text-peach-600 hover:text-peach-800 hover:bg-peach-50'
                                 : 'text-amber-600 hover:text-amber-800 hover:bg-amber-50'
                             }`}
                             title={
@@ -406,11 +388,10 @@ export default function AdminUsers() {
                             )}
                           </button>
 
-                          {/* Delete */}
                           <button
                             onClick={() => setUserToDelete(u)}
                             disabled={isCurrentAdmin}
-                            className={`p-1.5 rounded-md transition-colors ${
+                            className={`p-1.5 rounded-lg transition-colors ${
                               isCurrentAdmin
                                 ? 'text-gray-300 cursor-not-allowed'
                                 : 'text-red-500 hover:text-red-700 hover:bg-red-50'
@@ -432,7 +413,7 @@ export default function AdminUsers() {
         )}
 
         {/* Pagination Footer */}
-        <div className="bg-white border-t border-gray-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-gray-500">
+        <div className="bg-white/70 border-t border-gray-200/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-gray-500">
           <div>
             Showing <span className="font-semibold text-gray-800">{filteredUsers.length}</span> of{' '}
             <span className="font-semibold text-gray-800">{total}</span> total users
@@ -447,7 +428,7 @@ export default function AdminUsers() {
                   setLimit(Number(e.target.value));
                   setPage(1);
                 }}
-                className="border border-gray-300 rounded px-1.5 py-1 text-xs bg-white focus:outline-hidden"
+                className="border border-gray-300 rounded-lg px-2 py-1 text-xs bg-white focus:outline-none focus:border-peach-500"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -459,7 +440,7 @@ export default function AdminUsers() {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium"
+                className="px-2.5 py-1 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium"
               >
                 Previous
               </button>
@@ -469,7 +450,7 @@ export default function AdminUsers() {
               <button
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium"
+                className="px-2.5 py-1 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed font-medium"
               >
                 Next
               </button>
@@ -478,17 +459,14 @@ export default function AdminUsers() {
         </div>
       </div>
 
-      {/* =====================================================================
-          VIEW USER DETAILS MODAL
-      ====================================================================== */}
+      {/* VIEW USER DETAILS MODAL */}
       {viewingUser && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-gray-200 animate-in fade-in zoom-in-95 duration-150">
-            {/* Modal Header */}
-            <div className="bg-slate-900 text-white p-6 relative">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-gray-200 animate-modal-in">
+            <div className="bg-gradient-to-br from-peach-600 to-peach-700 text-white p-6 relative">
               <button
                 onClick={() => setViewingUser(null)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                className="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -496,26 +474,26 @@ export default function AdminUsers() {
               </button>
 
               <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 rounded-full bg-peach-500 text-white font-bold text-xl flex items-center justify-center border-2 border-white/20">
+                <div className="w-14 h-14 rounded-2xl bg-white/20 text-white font-bold text-xl flex items-center justify-center border border-white/30">
                   {viewingUser.name ? viewingUser.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold">{viewingUser.name}</h3>
-                  <div className="text-xs text-slate-300 mt-0.5">{viewingUser.email}</div>
+                  <h3 className="text-xl font-display font-bold">{viewingUser.name}</h3>
+                  <div className="text-xs text-peach-50 mt-0.5">{viewingUser.email}</div>
                   <div className="flex items-center space-x-2 mt-2">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-peach-600 text-white">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-white/20 text-white">
                       {viewingUser.role}
                     </span>
                     {viewingUser.is_blocked ? (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-600 text-white">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-600 text-white">
                         Blocked
                       </span>
                     ) : viewingUser.is_active ? (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-peach-800">
                         Active
                       </span>
                     ) : (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-gray-600 text-white">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gray-600 text-white">
                         Inactive
                       </span>
                     )}
@@ -524,7 +502,6 @@ export default function AdminUsers() {
               </div>
             </div>
 
-            {/* Modal Body */}
             <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
               {userModalLoading ? (
                 <div className="py-8 text-center">
@@ -534,7 +511,7 @@ export default function AdminUsers() {
                 <>
                   <div>
                     <label className="text-xs font-bold text-gray-500 uppercase">Bio</label>
-                    <p className="text-sm text-gray-800 mt-1 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                    <p className="text-sm text-gray-800 mt-1 bg-[#f8f9fa] p-3 rounded-xl border border-gray-200/70">
                       {viewingUser.bio || 'No bio provided.'}
                     </p>
                   </div>
@@ -561,7 +538,7 @@ export default function AdminUsers() {
                   {viewingUser.profile?.learning_goals && (
                     <div>
                       <label className="text-xs font-bold text-gray-500 uppercase">Learning Goals</label>
-                      <p className="text-sm text-gray-700 mt-1 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                      <p className="text-sm text-gray-700 mt-1 bg-[#f8f9fa] p-2.5 rounded-xl border border-gray-200/70">
                         {viewingUser.profile.learning_goals}
                       </p>
                     </div>
@@ -575,11 +552,10 @@ export default function AdminUsers() {
               )}
             </div>
 
-            {/* Modal Footer */}
             <div className="bg-gray-50 px-6 py-4 flex items-center justify-between border-t border-gray-200">
               <button
                 onClick={() => setViewingUser(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
               >
                 Close
               </button>
@@ -587,23 +563,19 @@ export default function AdminUsers() {
               {viewingUser.id !== currentAdmin?.id && (
                 <div className="flex items-center space-x-2">
                   <button
-                    onClick={() => {
-                      handleConfirmBlockToggle(viewingUser);
-                    }}
+                    onClick={() => handleConfirmBlockToggle(viewingUser)}
                     disabled={actionLoading}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg text-white ${
+                    className={`px-3.5 py-2 text-xs font-semibold rounded-xl text-white ${
                       viewingUser.is_blocked
-                        ? 'bg-emerald-600 hover:bg-emerald-700'
+                        ? 'bg-peach-500 hover:bg-peach-600'
                         : 'bg-amber-600 hover:bg-amber-700'
                     }`}
                   >
                     {viewingUser.is_blocked ? 'Unblock Account' : 'Block Account'}
                   </button>
                   <button
-                    onClick={() => {
-                      setUserToDelete(viewingUser);
-                    }}
-                    className="px-3 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg"
+                    onClick={() => setUserToDelete(viewingUser)}
+                    className="px-3.5 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl"
                   >
                     Delete Account
                   </button>
@@ -614,14 +586,12 @@ export default function AdminUsers() {
         </div>
       )}
 
-      {/* =====================================================================
-          BLOCK / UNBLOCK CONFIRMATION MODAL
-      ====================================================================== */}
+      {/* BLOCK / UNBLOCK CONFIRMATION MODAL */}
       {userToBlock && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
-            <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 ${
-              userToBlock.is_blocked ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
+            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${
+              userToBlock.is_blocked ? 'bg-peach-100 text-peach-700' : 'bg-amber-100 text-amber-600'
             }`}>
               {userToBlock.is_blocked ? (
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -634,7 +604,7 @@ export default function AdminUsers() {
               )}
             </div>
 
-            <h3 className="text-lg font-bold text-gray-900 mb-2">
+            <h3 className="text-lg font-display font-bold text-gray-900 mb-2">
               {userToBlock.is_blocked ? `Unblock ${userToBlock.name}?` : `Block ${userToBlock.name}?`}
             </h3>
 
@@ -647,16 +617,16 @@ export default function AdminUsers() {
             <div className="flex items-center justify-end space-x-3">
               <button
                 onClick={() => setUserToBlock(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleConfirmBlockToggle(userToBlock)}
                 disabled={actionLoading}
-                className={`px-4 py-2 text-xs font-semibold text-white rounded-lg transition-colors ${
+                className={`px-4 py-2 text-xs font-semibold text-white rounded-xl transition-colors ${
                   userToBlock.is_blocked
-                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    ? 'bg-peach-500 hover:bg-peach-600'
                     : 'bg-amber-600 hover:bg-amber-700'
                 }`}
               >
@@ -667,19 +637,17 @@ export default function AdminUsers() {
         </div>
       )}
 
-      {/* =====================================================================
-          DELETE CONFIRMATION MODAL
-      ====================================================================== */}
+      {/* DELETE CONFIRMATION MODAL */}
       {userToDelete && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200">
-            <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
+            <div className="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
 
-            <h3 className="text-lg font-bold text-gray-900 mb-2">
+            <h3 className="text-lg font-display font-bold text-gray-900 mb-2">
               Delete User Account?
             </h3>
 
@@ -687,21 +655,21 @@ export default function AdminUsers() {
               Are you sure you want to permanently delete <strong>{userToDelete.name}</strong> ({userToDelete.email})?
             </p>
 
-            <div className="p-3 bg-red-50 rounded-lg border border-red-200 text-red-800 text-xs mb-6">
+            <div className="p-3 bg-red-50 rounded-xl border border-red-200 text-red-800 text-xs mb-6">
               <strong>Warning:</strong> This action cannot be undone. All linked profiles, offered skills, wanted skills, connection requests, and exchange proposals will be permanently removed.
             </div>
 
             <div className="flex items-center justify-end space-x-3">
               <button
                 onClick={() => setUserToDelete(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100"
+                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmDelete}
                 disabled={actionLoading}
-                className="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors"
               >
                 {actionLoading ? 'Deleting...' : 'Permanently Delete'}
               </button>
@@ -712,4 +680,3 @@ export default function AdminUsers() {
     </AdminLayout>
   );
 }
-

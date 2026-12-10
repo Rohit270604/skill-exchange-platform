@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import sessionService from '../services/sessionService';
 import Avatar from '../components/Avatar';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { SkeletonList } from '../components/SkeletonCard';
 import ScheduleSessionModal from '../components/ScheduleSessionModal';
 
 function formatDateTime(dateStr) {
@@ -51,7 +51,7 @@ function SessionStatusPill({ status }) {
       );
     case 'completed':
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-peach-50 text-peach-700 border border-peach-200">
           Completed
         </span>
       );
@@ -74,7 +74,6 @@ function SessionStatusPill({ status }) {
 
 export default function LearningSessions() {
   const { user } = useAuth();
-  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('upcoming'); // 'upcoming' | 'incoming' | 'sent' | 'history'
   const [sessions, setSessions] = useState([]);
@@ -174,44 +173,42 @@ export default function LearningSessions() {
   ];
 
   return (
-    <div className="flex-1 bg-[#f8f9fa] py-8 px-4 sm:px-6 lg:px-8">
+    <div className="flex-1 py-6 px-4 sm:px-6 lg:px-8 animate-fade-in">
       <div className="max-w-6xl mx-auto space-y-6">
-
-        {/* Toast Alert */}
         {toast && (
           <div
             id="sessions-toast"
-            className={`rounded-xl p-4 flex items-center justify-between gap-3 shadow-sm animate-fade-in ${
+            className={`rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm animate-fade-in ${
               toast.type === 'error'
                 ? 'bg-red-50 border border-red-200 text-red-800'
-                : 'bg-peach-50 border border-peach-200 text-peach-800'
+                : 'bg-peach-50 border border-peach-200 text-peach-900'
             }`}
           >
             <div className="flex items-center space-x-2">
               <span className={`w-2 h-2 rounded-full ${toast.type === 'error' ? 'bg-red-500' : 'bg-peach-500'}`} />
               <p className="text-sm font-semibold">{toast.message}</p>
             </div>
-            <button onClick={() => setToast(null)} className="p-1 hover:opacity-75">✕</button>
+            <button onClick={() => setToast(null)} className="p-1 hover:opacity-75" aria-label="Dismiss notification">
+              ✕
+            </button>
           </div>
         )}
 
         {/* Top Header Card */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 bg-peach-500/5 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-
+        <div className="glass-card border border-gray-200/80 rounded-2xl p-6 shadow-glass flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
             <div className="flex items-center gap-2.5">
-              <span className="p-2 rounded-xl bg-peach-100 text-peach-700">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <span className="p-2 rounded-xl bg-peach-100 text-peach-700 border border-peach-200/70">
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-display font-extrabold text-gray-900 tracking-tight">
                 Live Video Learning
               </h1>
             </div>
-            <p className="text-sm text-gray-600 max-w-xl">
-              Conduct live 1-on-1 teaching sessions with peers using embedded video calls, audio, and screen sharing.
+            <p className="text-xs sm:text-sm text-gray-600 max-w-xl">
+              Conduct live 1-on-1 teaching sessions with peers using embedded Jitsi video calls, audio, and screen sharing.
             </p>
           </div>
 
@@ -220,7 +217,7 @@ export default function LearningSessions() {
               type="button"
               id="schedule-new-session-btn"
               onClick={() => setIsScheduleModalOpen(true)}
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm active:scale-[0.98] flex items-center space-x-1.5"
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow active:scale-[0.98] flex items-center space-x-1.5"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
@@ -231,16 +228,16 @@ export default function LearningSessions() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="bg-white border border-gray-200 rounded-xl p-1.5 shadow-2xs flex flex-wrap gap-1">
+        <div className="glass-card border border-gray-200/80 rounded-2xl p-1.5 shadow-2xs flex flex-wrap gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               id={`tab-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-[140px] text-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all ${
+              className={`flex-1 min-w-[140px] text-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all ${
                 activeTab === tab.id
-                  ? 'bg-peach-50 text-peach-800 border border-peach-200 shadow-2xs'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  ? 'bg-peach-100 text-peach-900 border border-peach-200 shadow-2xs'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-white/80'
               }`}
             >
               {tab.label}
@@ -248,15 +245,10 @@ export default function LearningSessions() {
           ))}
         </div>
 
-        {/* Content Area */}
-        {loading && (
-          <div className="py-16 bg-white rounded-2xl border border-gray-200 shadow-sm flex items-center justify-center">
-            <LoadingSpinner message="Loading your learning sessions..." size="lg" />
-          </div>
-        )}
+        {loading && <SkeletonList count={3} />}
 
         {!loading && error && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center space-y-3">
+          <div className="glass-card border border-red-200 rounded-2xl p-6 text-center space-y-3">
             <p className="text-sm font-semibold text-red-800">{error}</p>
             <button
               onClick={fetchSessions}
@@ -268,14 +260,14 @@ export default function LearningSessions() {
         )}
 
         {!loading && !error && sessions.length === 0 && (
-          <div className="bg-white border border-dashed border-gray-300 rounded-2xl p-8 sm:p-12 text-center space-y-4 shadow-sm">
-            <div className="w-16 h-16 rounded-2xl bg-peach-50 text-peach-600 flex items-center justify-center mx-auto shadow-2xs">
-              <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="glass-card border border-dashed border-gray-300 rounded-2xl p-8 text-center space-y-3 shadow-glass">
+            <div className="w-12 h-12 rounded-2xl bg-peach-100 text-peach-700 flex items-center justify-center mx-auto">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
             </div>
             <div className="space-y-1 max-w-md mx-auto">
-              <h3 className="text-base sm:text-lg font-bold text-gray-900">
+              <h3 className="text-base font-bold text-gray-900">
                 {activeTab === 'upcoming' && 'No Upcoming Learning Sessions'}
                 {activeTab === 'incoming' && 'No Incoming Session Requests'}
                 {activeTab === 'sent' && 'No Pending Sent Requests'}
@@ -290,14 +282,13 @@ export default function LearningSessions() {
             </div>
             <button
               onClick={() => setIsScheduleModalOpen(true)}
-              className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-peach-500 hover:bg-peach-600 shadow-sm transition-all"
+              className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-peach-500 hover:bg-peach-600 shadow-sm btn-green-glow transition-all"
             >
               Schedule a Session
             </button>
           </div>
         )}
 
-        {/* Sessions Grid / Cards */}
         {!loading && !error && sessions.length > 0 && (
           <div className="space-y-4">
             {sessions.map((sess) => {
@@ -312,8 +303,8 @@ export default function LearningSessions() {
                 <div
                   key={sess.id}
                   id={`session-card-${sess.id}`}
-                  className={`bg-white border rounded-2xl p-5 sm:p-6 shadow-sm transition-all flex flex-col md:flex-row md:items-center justify-between gap-5 ${
-                    isLive ? 'border-red-300 ring-2 ring-red-100' : 'border-gray-200 hover:border-peach-300'
+                  className={`glass-card border rounded-2xl p-5 sm:p-6 shadow-glass hover:shadow-md transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-5 ${
+                    isLive ? 'border-red-300 ring-2 ring-red-100' : 'border-gray-200/80 hover:border-peach-300'
                   }`}
                 >
                   <div className="flex items-start gap-4 flex-1 min-w-0">
@@ -321,33 +312,35 @@ export default function LearningSessions() {
                       <Avatar
                         src={partner.avatar_url}
                         name={partner.name}
-                        size="lg"
-                        className="ring-2 ring-gray-100 group-hover:ring-peach-400 transition-all"
+                        size="md"
+                        className="ring-2 ring-peach-100 group-hover:ring-peach-400 transition-all"
                       />
                     </Link>
 
-                    <div className="flex-1 min-w-0 space-y-1.5">
+                    <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-bold text-gray-900 tracking-tight truncate">
+                        <h3 className="text-base font-display font-bold text-gray-900 tracking-tight truncate">
                           {sess.title}
                         </h3>
                         <SessionStatusPill status={sess.status} />
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-peach-50 text-peach-700 border border-peach-200">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-peach-50 text-peach-700 border border-peach-200">
                           {sess.skill_name}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs text-gray-500">
                         <span className="flex items-center gap-1 font-medium text-gray-700">
                           With{' '}
-                          <Link to={`/users/${partnerId}`} className="text-peach-700 hover:underline">
+                          <Link to={`/users/${partnerId}`} className="text-peach-700 font-semibold hover:underline">
                             {partner.name || 'Peer'}
                           </Link>
-                          {isCreator ? ' (Invited by you)' : ' (Invited you)'}
+                          <span className="text-gray-400">
+                            {isCreator ? '(Invited by you)' : '(Invited you)'}
+                          </span>
                         </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1">
-                          <svg className="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <span className="text-gray-300">•</span>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-white border border-gray-200/80 text-gray-700 font-medium">
+                          <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                           {formatDateTime(sess.scheduled_at)}
@@ -355,7 +348,7 @@ export default function LearningSessions() {
                       </div>
 
                       {sess.description && (
-                        <p className="text-xs text-gray-600 line-clamp-2 bg-[#f8f9fa] p-2.5 rounded-xl border border-gray-100">
+                        <p className="text-xs text-gray-600 line-clamp-2 bg-[#f8f9fa]/90 p-2.5 rounded-xl border border-gray-200/70">
                           {sess.description}
                         </p>
                       )}
@@ -363,8 +356,7 @@ export default function LearningSessions() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-100">
-                    {/* Join Button for upcoming or live */}
+                  <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-gray-200/70">
                     {canJoin && (
                       <Link
                         to={`/sessions/${sess.id}/room`}
@@ -372,7 +364,7 @@ export default function LearningSessions() {
                         className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-sm transition-all active:scale-[0.98] ${
                           isLive
                             ? 'bg-red-600 hover:bg-red-700 animate-pulse'
-                            : 'bg-peach-500 hover:bg-peach-600'
+                            : 'bg-peach-500 hover:bg-peach-600 btn-green-glow'
                         }`}
                       >
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -382,7 +374,6 @@ export default function LearningSessions() {
                       </Link>
                     )}
 
-                    {/* Incoming request actions */}
                     {!isCreator && sess.status === 'pending' && (
                       <>
                         <button
@@ -390,7 +381,7 @@ export default function LearningSessions() {
                           id={`accept-session-${sess.id}`}
                           onClick={() => handleAccept(sess.id, sess.title)}
                           disabled={isBusy}
-                          className="px-4 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm transition-all disabled:opacity-50"
+                          className="px-4 py-2 text-xs font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow transition-all disabled:opacity-50"
                         >
                           {isBusy ? 'Processing...' : 'Accept'}
                         </button>
@@ -399,34 +390,32 @@ export default function LearningSessions() {
                           id={`reject-session-${sess.id}`}
                           onClick={() => handleReject(sess.id, sess.title)}
                           disabled={isBusy}
-                          className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-gray-100 hover:bg-red-50 border border-gray-200 transition-colors disabled:opacity-50"
+                          className="px-3.5 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-red-700 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 transition-colors disabled:opacity-50"
                         >
                           Decline
                         </button>
                       </>
                     )}
 
-                    {/* Cancel for pending or scheduled */}
                     {(sess.status === 'pending' || sess.status === 'scheduled' || sess.status === 'accepted') && (
                       <button
                         type="button"
                         id={`cancel-session-${sess.id}`}
                         onClick={() => handleCancel(sess.id, sess.title)}
                         disabled={isBusy}
-                        className="px-3 py-2 text-xs font-medium rounded-xl text-gray-500 hover:text-red-600 hover:bg-gray-100 transition-colors"
+                        className="px-3 py-2 text-xs font-medium rounded-xl text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors"
                       >
                         Cancel
                       </button>
                     )}
 
-                    {/* Complete button if live */}
                     {isLive && (
                       <button
                         type="button"
                         id={`complete-session-${sess.id}`}
                         onClick={() => handleComplete(sess.id, sess.title)}
                         disabled={isBusy}
-                        className="px-3 py-2 text-xs font-medium rounded-xl text-gray-700 hover:text-blue-700 bg-gray-100 hover:bg-blue-50 border border-gray-200 transition-colors"
+                        className="px-3 py-2 text-xs font-semibold rounded-xl text-peach-800 bg-peach-50 hover:bg-peach-100 border border-peach-200 transition-colors"
                       >
                         Mark Completed
                       </button>
@@ -437,7 +426,6 @@ export default function LearningSessions() {
             })}
           </div>
         )}
-
       </div>
 
       <ScheduleSessionModal
