@@ -81,7 +81,7 @@ export default function AdminLayout({ children, title, subtitle }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100"
               aria-label="Close Menu"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -121,7 +121,7 @@ export default function AdminLayout({ children, title, subtitle }) {
               onClick={() => setMobileMenuOpen(false)}
               title={isCompact ? item.label : undefined}
               className={({ isActive }) =>
-                `group flex items-center ${
+                `group flex items-center min-h-[44px] ${
                   isCompact ? 'justify-center px-2.5' : 'px-3.5 space-x-3'
                 } py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
@@ -199,7 +199,7 @@ export default function AdminLayout({ children, title, subtitle }) {
           <button
             onClick={handleLogout}
             title={isCompact ? 'Sign Out' : undefined}
-            className={`w-full flex items-center justify-center ${
+            className={`w-full min-h-[44px] flex items-center justify-center ${
               isCompact ? 'px-2' : 'space-x-2 px-3'
             } py-2 text-xs sm:text-sm font-semibold text-gray-700 hover:text-red-700 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 rounded-xl transition-colors`}
           >
@@ -217,10 +217,10 @@ export default function AdminLayout({ children, title, subtitle }) {
     <div className="min-h-screen flex flex-col md:flex-row relative z-10">
       {/* Mobile Top Bar */}
       <div className="md:hidden glass-nav border-b border-gray-200/80 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
-        <div className="flex items-center space-x-2.5">
+        <div className="flex items-center space-x-2.5 min-w-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-gray-600 hover:text-gray-900 rounded-xl hover:bg-gray-100"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:text-gray-900 rounded-xl hover:bg-gray-100 shrink-0"
             aria-label="Toggle Menu"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -286,7 +286,7 @@ export default function AdminLayout({ children, title, subtitle }) {
             {subtitle && <p className="text-xs sm:text-sm text-gray-500 mt-0.5">{subtitle}</p>}
           </div>
 
-          <div className="flex items-center space-x-3 self-end sm:self-auto">
+          <div className="flex items-center space-x-3 self-start sm:self-auto">
             <Link
               to="/dashboard"
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold text-peach-800 bg-peach-50 hover:bg-peach-100 rounded-xl border border-peach-200 transition-colors shadow-2xs"
@@ -300,7 +300,7 @@ export default function AdminLayout({ children, title, subtitle }) {
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
           {children}
         </main>
       </div>

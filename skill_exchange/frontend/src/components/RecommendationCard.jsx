@@ -66,8 +66,8 @@ export default function RecommendationCard({
       />
 
       <div className="relative z-10">
-        <div className="flex items-start justify-between gap-3 pb-4 border-b border-gray-100">
-          <div className="flex items-center gap-3.5 min-w-0">
+        <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <Avatar
               src={photoUrl}
               name={name}
@@ -75,7 +75,7 @@ export default function RecommendationCard({
               className="ring-2 ring-peach-100 group-hover:ring-peach-400 transition-all flex-shrink-0"
             />
             <div className="min-w-0">
-              <h3 className="text-base font-display font-bold text-gray-900 tracking-tight leading-snug truncate group-hover:text-peach-700 transition-colors">
+              <h3 className="text-base font-display font-bold text-gray-900 tracking-tight leading-snug break-words group-hover:text-peach-700 transition-colors">
                 {name}
               </h3>
               <div className="flex flex-wrap items-center gap-1.5 mt-1">
@@ -83,11 +83,11 @@ export default function RecommendationCard({
                   {experience}
                 </span>
                 {location && (
-                  <span className="text-xs text-gray-500 flex items-center gap-0.5 truncate">
+                  <span className="text-xs text-gray-500 flex items-center gap-0.5 min-w-0 max-w-full">
                     <svg className="w-3 h-3 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     </svg>
-                    {location}
+                    <span className="truncate">{location}</span>
                   </span>
                 )}
               </div>
@@ -180,11 +180,11 @@ export default function RecommendationCard({
         </div>
       </div>
 
-      <div className="relative z-10 mt-5 pt-4 border-t border-gray-100 flex items-center gap-2.5">
+      <div className="relative z-10 mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <Link
           to={`/users/${userId}`}
           id={`recommendation-view-${userId}`}
-          className="flex-1 text-center px-3.5 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 rounded-xl transition-all shadow-2xs"
+          className="flex-1 min-h-[42px] inline-flex items-center justify-center text-center px-3.5 py-2 text-xs font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-200 rounded-xl transition-all shadow-2xs"
         >
           View Profile
         </Link>
@@ -192,7 +192,7 @@ export default function RecommendationCard({
         {connectionStatus === 'accepted' ? (
           <span
             id={`recommendation-connect-${userId}`}
-            className="flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-100 text-peach-800 border border-peach-300 shadow-2xs"
+            className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-peach-100 text-peach-800 border border-peach-300 shadow-2xs"
           >
             <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
@@ -205,7 +205,7 @@ export default function RecommendationCard({
             id={`recommendation-connect-${userId}`}
             onClick={() => onConnect && onConnect(recommendation)}
             disabled={isConnecting || isConnected || connectionStatus === 'pending'}
-            className={`flex-1 inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl transition-all shadow-sm ${
+            className={`flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl transition-all shadow-sm ${
               isConnected || connectionStatus === 'pending'
                 ? 'bg-amber-50 text-amber-800 border border-amber-200 cursor-default'
                 : 'bg-peach-500 hover:bg-peach-600 btn-green-glow active:scale-[0.98] text-white'

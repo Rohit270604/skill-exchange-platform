@@ -57,15 +57,15 @@ export default function Landing() {
   return (
     <div className="flex-1 flex flex-col">
       {/* Hero Section */}
-      <section className="relative pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6 animate-fade-in">
+      <section className="relative pt-10 pb-12 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 animate-fade-in min-w-0">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-peach-100/90 border border-peach-200 text-peach-800 text-xs font-semibold shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-peach-500 animate-pulse" />
               <span>Peer-to-Peer Skill Exchange Platform</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-display font-extrabold text-gray-900 tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-display font-extrabold text-gray-900 tracking-tight leading-[1.14] break-words">
               Learn what you want by{' '}
               <span className="text-peach-600 relative inline-block">
                 teaching what you know
@@ -77,14 +77,14 @@ export default function Landing() {
               .
             </h1>
 
-            <p className="text-base sm:text-lg text-gray-600 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-gray-600 max-w-2xl leading-relaxed">
               Connect with learners and mentors across programming, web development, databases, and AI. Discover skill-matched partners, exchange requests, and host 1-on-1 live video sessions.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 to="/register"
-                className="px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow active:scale-[0.98] inline-flex items-center space-x-2"
+                className="min-h-[44px] px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow active:scale-[0.98] inline-flex items-center justify-center space-x-2"
               >
                 <span>Create Free Account</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -93,7 +93,7 @@ export default function Landing() {
               </Link>
               <Link
                 to="/login"
-                className="px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-gray-800 hover:text-peach-700 bg-white/90 hover:bg-white border border-gray-200 hover:border-peach-300 transition-all shadow-2xs"
+                className="min-h-[44px] px-6 py-3 rounded-xl text-sm sm:text-base font-semibold text-gray-800 hover:text-peach-700 bg-white/90 hover:bg-white border border-gray-200 hover:border-peach-300 transition-all shadow-2xs inline-flex items-center justify-center"
               >
                 Sign In
               </Link>
@@ -141,7 +141,7 @@ export default function Landing() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3.5 rounded-2xl bg-white/90 border border-gray-200/80">
                       <div className="text-xs font-semibold text-gray-500">Connections</div>
                       <div className="text-sm font-bold text-gray-900 mt-1">Accept & Message</div>

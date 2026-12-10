@@ -243,7 +243,7 @@ export default function AdminReports() {
       </div>
 
       {/* Core KPI Metrics Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <div className="glass-card rounded-2xl border border-gray-200/80 p-5 shadow-glass">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Connections</span>
@@ -305,7 +305,7 @@ export default function AdminReports() {
 
       {/* Primary Visualizations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-4 sm:p-6 shadow-glass flex flex-col justify-between min-w-0">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
               <div>
@@ -411,7 +411,7 @@ export default function AdminReports() {
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-4 sm:p-6 shadow-glass flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -479,7 +479,7 @@ export default function AdminReports() {
 
       {/* Secondary Visualizations */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-4 sm:p-6 shadow-glass flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -518,7 +518,7 @@ export default function AdminReports() {
                       dataKey="name"
                       type="category"
                       tick={{ fontSize: 11, fill: '#334155' }}
-                      width={90}
+                      width={74}
                     />
                     <Tooltip
                       formatter={(val, name, item) => [
@@ -546,7 +546,7 @@ export default function AdminReports() {
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl border border-gray-200/80 p-6 shadow-glass flex flex-col justify-between">
+        <div className="glass-card rounded-2xl border border-gray-200/80 p-4 sm:p-6 shadow-glass flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -585,7 +585,7 @@ export default function AdminReports() {
                       dataKey="name"
                       type="category"
                       tick={{ fontSize: 11, fill: '#334155' }}
-                      width={90}
+                      width={74}
                     />
                     <Tooltip
                       formatter={(val, name, item) => [
@@ -621,7 +621,7 @@ export default function AdminReports() {
             <h2 className="text-sm font-display font-bold text-gray-900">Detailed Report Breakdowns</h2>
             <p className="text-xs text-gray-500">Live PostgreSQL tabular aggregates</p>
           </div>
-          <div className="flex flex-wrap items-center space-x-1 bg-white border border-gray-200 p-1 rounded-xl shadow-2xs text-xs">
+          <div className="flex flex-wrap items-center gap-1 bg-white border border-gray-200 p-1 rounded-xl shadow-2xs text-xs">
             <button
               onClick={() => setActiveTableTab('popular')}
               className={`px-3 py-1.5 rounded-lg font-medium transition-colors ${
@@ -808,7 +808,7 @@ export default function AdminReports() {
           Download datasets in CSV and JSON formats for audit, backup, or offline compliance reporting.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="p-4 rounded-xl border border-gray-200/80 bg-white/80 flex flex-col justify-between">
             <div>
               <div className="w-9 h-9 rounded-xl bg-peach-100 text-peach-700 flex items-center justify-center mb-3">

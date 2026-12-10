@@ -82,10 +82,10 @@ export default function Login() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden glass-card border border-gray-200/80 shadow-glass animate-fade-in">
+    <div className="flex-1 flex items-center justify-center p-3 sm:p-6 lg:p-10">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-2xl sm:rounded-3xl overflow-hidden glass-card border border-gray-200/80 shadow-glass animate-fade-in">
         {/* Left Decorative Green Panel */}
-        <div className="lg:col-span-5 relative bg-gradient-to-br from-peach-600 via-peach-500 to-peach-700 text-white p-8 sm:p-10 flex flex-col justify-between overflow-hidden">
+        <div className="lg:col-span-5 relative bg-gradient-to-br from-peach-600 via-peach-500 to-peach-700 text-white p-5 sm:p-8 lg:p-10 flex flex-col justify-between overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-15 pointer-events-none"
@@ -118,7 +118,7 @@ export default function Login() {
             </div>
           </div>
 
-          <div className="relative z-10 pt-8 mt-8 border-t border-white/20 space-y-3 text-xs sm:text-sm text-peach-50">
+          <div className="relative z-10 hidden sm:block pt-6 lg:pt-8 mt-6 lg:mt-8 border-t border-white/20 space-y-3 text-xs sm:text-sm text-peach-50">
             <div className="flex items-center space-x-2.5">
               <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
                 <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -139,7 +139,7 @@ export default function Login() {
         </div>
 
         {/* Right Sign-In Form Panel */}
-        <div className="lg:col-span-7 bg-white/90 p-7 sm:p-10 lg:p-12 flex flex-col justify-center">
+        <div className="lg:col-span-7 bg-white/90 p-5 sm:p-10 lg:p-12 flex flex-col justify-center">
           <div className="max-w-md w-full mx-auto">
             <div className="mb-7">
               <div className="lg:hidden mb-4">
@@ -220,7 +220,7 @@ export default function Login() {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-peach-700 transition-colors"
+                    className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-gray-400 hover:text-peach-700 transition-colors"
                   >
                     {showPassword ? (
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -241,7 +241,7 @@ export default function Login() {
                 id="login-submit-btn"
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-2.5 px-4 rounded-xl bg-peach-500 hover:bg-peach-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all shadow-sm btn-green-glow active:scale-[0.99] flex items-center justify-center space-x-2"
+                className="w-full min-h-[44px] mt-2 py-2.5 px-4 rounded-xl bg-peach-500 hover:bg-peach-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all shadow-sm btn-green-glow active:scale-[0.99] flex items-center justify-center space-x-2"
               >
                 {loading ? (
                   <>

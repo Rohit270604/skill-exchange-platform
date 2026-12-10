@@ -70,7 +70,7 @@ export default function AdminDashboard() {
       subtitle="Overview of user accounts, skill catalog, and networking activity"
     >
       {/* Top Banner Action */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div className="flex items-center space-x-2.5">
           <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-200">
             <span className="w-1.5 h-1.5 mr-1.5 rounded-full bg-peach-500 animate-pulse"></span>
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
       )}
 
       {/* 6 Key Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
         {/* Total Users */}
         <div className="glass-card rounded-2xl border border-gray-200/80 hover:border-peach-300 p-5 shadow-glass transition-all">
           <div className="flex items-center justify-between">
@@ -250,7 +250,7 @@ export default function AdminDashboard() {
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 pt-3 border-t border-gray-100">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-gray-100">
             <div className="flex items-center space-x-2">
               <span className="w-3 h-3 rounded-full bg-peach-500 shrink-0"></span>
               <div>
@@ -297,7 +297,7 @@ export default function AdminDashboard() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-3 border-t border-gray-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-gray-100">
             <div className="flex items-center space-x-2">
               <span className="w-3 h-3 rounded-full bg-peach-500 shrink-0"></span>
               <div>

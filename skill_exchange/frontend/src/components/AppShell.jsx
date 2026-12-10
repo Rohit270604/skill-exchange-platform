@@ -126,7 +126,7 @@ export default function AppShell({ children }) {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="p-1.5 rounded-lg text-gray-500 hover:text-gray-800 hover:bg-gray-100"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-500 hover:text-gray-800 hover:bg-gray-100"
               aria-label="Close navigation drawer"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -169,10 +169,10 @@ export default function AppShell({ children }) {
               end={item.to === '/profile'}
               onClick={() => setMobileOpen(false)}
               title={isCompact ? item.label : undefined}
-              className={({ isActive }) =>
-                `group flex items-center ${
-                  isCompact ? 'justify-center px-2.5' : 'px-3.5 space-x-3'
-                } py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                className={({ isActive }) =>
+                  `group flex items-center min-h-[44px] ${
+                    isCompact ? 'justify-center px-2.5' : 'px-3.5 space-x-3'
+                  } py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-peach-100 text-peach-800 border border-peach-200/80 shadow-2xs font-semibold'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-white/90 border border-transparent'
@@ -242,7 +242,7 @@ export default function AppShell({ children }) {
             id="navbar-logout-btn"
             onClick={handleLogout}
             title={isCompact ? 'Sign Out' : undefined}
-            className={`w-full flex items-center ${
+            className={`w-full min-h-[44px] flex items-center ${
               isCompact ? 'justify-center px-2' : 'justify-center space-x-2 px-3'
             } py-2 text-xs sm:text-sm font-semibold text-gray-700 hover:text-red-700 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-200 rounded-xl transition-all`}
           >
@@ -294,7 +294,7 @@ export default function AppShell({ children }) {
                 type="button"
                 id="mobile-menu-toggle"
                 onClick={() => setMobileOpen(true)}
-                className="md:hidden p-2 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors"
+                className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors"
                 aria-label="Open navigation menu"
               >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -334,7 +334,7 @@ export default function AppShell({ children }) {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 flex flex-col">
+        <main className="flex-1 flex flex-col min-w-0">
           {children}
         </main>
       </div>

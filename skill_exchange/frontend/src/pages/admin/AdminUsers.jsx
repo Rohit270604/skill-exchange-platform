@@ -462,8 +462,8 @@ export default function AdminUsers() {
       {/* VIEW USER DETAILS MODAL */}
       {viewingUser && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-gray-200 animate-modal-in">
-            <div className="bg-gradient-to-br from-peach-600 to-peach-700 text-white p-6 relative">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col shadow-2xl overflow-hidden border border-gray-200 animate-modal-in">
+            <div className="bg-gradient-to-br from-peach-600 to-peach-700 text-white p-5 sm:p-6 relative shrink-0">
               <button
                 onClick={() => setViewingUser(null)}
                 className="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10"
@@ -502,7 +502,7 @@ export default function AdminUsers() {
               </div>
             </div>
 
-            <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-4 flex-1 overflow-y-auto">
               {userModalLoading ? (
                 <div className="py-8 text-center">
                   <LoadingSpinner message="Fetching user details..." size="md" />
@@ -516,7 +516,7 @@ export default function AdminUsers() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     <div>
                       <span className="text-xs font-bold text-gray-500 uppercase block">Phone</span>
                       <span className="text-gray-900">{viewingUser.phone || 'N/A'}</span>
@@ -544,7 +544,7 @@ export default function AdminUsers() {
                     </div>
                   )}
 
-                  <div className="pt-3 border-t border-gray-100 text-xs text-gray-400 flex items-center justify-between">
+                  <div className="pt-3 border-t border-gray-100 text-xs text-gray-400 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <span>Joined: {viewingUser.created_at ? new Date(viewingUser.created_at).toLocaleString() : 'N/A'}</span>
                     <span>Updated: {viewingUser.updated_at ? new Date(viewingUser.updated_at).toLocaleString() : 'N/A'}</span>
                   </div>
@@ -552,16 +552,16 @@ export default function AdminUsers() {
               )}
             </div>
 
-            <div className="bg-gray-50 px-6 py-4 flex items-center justify-between border-t border-gray-200">
+            <div className="bg-gray-50 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-gray-200 shrink-0">
               <button
                 onClick={() => setViewingUser(null)}
-                className="px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
+                className="min-h-[40px] px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-100"
               >
                 Close
               </button>
 
               {viewingUser.id !== currentAdmin?.id && (
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => handleConfirmBlockToggle(viewingUser)}
                     disabled={actionLoading}

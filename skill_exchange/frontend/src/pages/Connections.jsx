@@ -88,7 +88,7 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
             <Link
               to={`/users/${partnerId}`}
               id={nameId}
-              className="text-base font-display font-bold text-gray-900 hover:text-peach-700 transition-colors tracking-tight truncate"
+              className="text-base font-display font-bold text-gray-900 hover:text-peach-700 transition-colors tracking-tight break-words min-w-0"
             >
               {partnerName}
             </Link>
@@ -210,13 +210,13 @@ function RequestCard({ req, type, onAccept, onReject, onCancel, onContact, onSch
 
 function ConnectedCard({ req, partner, onContact, onSchedule }) {
   return (
-    <div className="glass-card border border-gray-200/80 hover:border-peach-300 rounded-2xl p-5 shadow-glass hover:shadow-md transition-all duration-200 flex items-start justify-between gap-4">
+    <div className="glass-card border border-gray-200/80 hover:border-peach-300 rounded-2xl p-5 shadow-glass hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
       <div className="flex items-center gap-3.5 min-w-0">
         <Avatar
           src={partner.profile_photo_url}
           name={partner.name}
           size="md"
-          className="ring-2 ring-peach-100"
+          className="ring-2 ring-peach-100 shrink-0"
         />
         <div className="min-w-0">
           <Link
@@ -232,31 +232,31 @@ function ConnectedCard({ req, partner, onContact, onSchedule }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5 flex-shrink-0">
+      <div className="grid grid-cols-3 sm:flex sm:flex-col gap-1.5 w-full sm:w-auto flex-shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-200/70">
         <button
           type="button"
           id={`schedule-connected-${req.id}`}
           onClick={() => onSchedule(req.id, partner)}
-          className="px-3 py-1.5 rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-800 border border-peach-200 text-xs font-semibold shadow-2xs transition-colors flex items-center justify-center space-x-1"
+          className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-800 border border-peach-200 text-xs font-semibold shadow-2xs transition-colors flex items-center justify-center space-x-1"
         >
-          <svg className="w-3.5 h-3.5 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3.5 h-3.5 text-peach-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span>Live Session</span>
+          <span className="truncate">Session</span>
         </button>
         <button
           type="button"
           onClick={() => onContact(partner, req)}
-          className="px-3 py-1.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-semibold shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-1"
+          className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-semibold shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-1"
         >
-          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
           <span>Contact</span>
         </button>
         <Link
           to={`/users/${partner.id}`}
-          className="px-3 py-1 text-center rounded-xl bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 text-[11px] font-medium border border-gray-200 transition-colors"
+          className="min-h-[38px] px-2.5 sm:px-3 py-1.5 flex items-center justify-center text-center rounded-xl bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 text-xs sm:text-[11px] font-medium border border-gray-200 transition-colors"
         >
           Profile
         </Link>
@@ -441,13 +441,13 @@ export default function Connections() {
             </p>
           </div>
 
-          <div className="relative z-10 flex items-center gap-2.5">
+          <div className="relative z-10 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               id="refresh-connections-btn"
               onClick={fetchAllConnections}
               disabled={loading}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white hover:bg-peach-50 text-gray-700 hover:text-peach-700 border border-gray-200 hover:border-peach-300 shadow-2xs transition-all disabled:opacity-50"
+              className="min-h-[42px] inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white hover:bg-peach-50 text-gray-700 hover:text-peach-700 border border-gray-200 hover:border-peach-300 shadow-2xs transition-all disabled:opacity-50"
             >
               <svg
                 className={`w-4 h-4 text-peach-600 ${loading ? 'animate-spin' : ''}`}
@@ -461,7 +461,7 @@ export default function Connections() {
             </button>
             <Link
               to="/dashboard"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow transition-all"
+              className="min-h-[42px] inline-flex items-center space-x-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-peach-500 hover:bg-peach-600 text-white shadow-sm btn-green-glow transition-all"
             >
               <span>Explore Members</span>
             </Link>

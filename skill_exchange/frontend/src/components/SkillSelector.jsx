@@ -375,13 +375,13 @@ export default function SkillSelector({
         />
       </div>
 
-      <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-3">
+      <div className="pt-3 border-t border-gray-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
         {onClose && (
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
+            className="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
           >
             Cancel
           </button>
@@ -390,7 +390,7 @@ export default function SkillSelector({
           type="button"
           onClick={handleSubmit}
           disabled={submitting || (!selectedSkill && !customSkillName.trim())}
-          className={`px-5 py-2 rounded-xl text-xs font-semibold text-white transition-all flex items-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] ${themeClasses.activeBtn}`}
+          className={`w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] ${themeClasses.activeBtn}`}
         >
           {submitting ? (
             <>
@@ -424,7 +424,7 @@ export default function SkillSelector({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
       <div
-        className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7 shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto relative"
+        className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-7 shadow-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto relative"
         role="dialog"
         aria-modal="true"
       >

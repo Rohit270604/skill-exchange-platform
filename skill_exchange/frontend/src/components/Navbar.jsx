@@ -79,7 +79,7 @@ export default function Navbar() {
               type="button"
               id="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors"
               aria-label="Toggle navigation menu"
             >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -101,14 +101,14 @@ export default function Navbar() {
                 <a
                   href="#features"
                   onClick={closeMenu}
-                  className="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:bg-peach-50 hover:text-peach-700"
+                  className="flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-peach-50 hover:text-peach-700"
                 >
                   Features
                 </a>
                 <a
                   href="#how-it-works"
                   onClick={closeMenu}
-                  className="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:bg-peach-50 hover:text-peach-700"
+                  className="flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-peach-50 hover:text-peach-700"
                 >
                   How It Works
                 </a>
@@ -119,14 +119,14 @@ export default function Navbar() {
                 <Link
                   to="/dashboard"
                   onClick={closeMenu}
-                  className="block px-3 py-2 rounded-xl text-sm font-semibold text-peach-700 bg-peach-50"
+                  className="flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-peach-700 bg-peach-50"
                 >
                   Dashboard
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50"
+                  className="w-full flex items-center min-h-[44px] text-left px-3 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50"
                 >
                   Sign Out
                 </button>
@@ -136,14 +136,14 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   onClick={closeMenu}
-                  className="block px-3 py-2 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-100"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   onClick={closeMenu}
-                  className="block px-3 py-2 rounded-xl text-sm font-semibold text-white bg-peach-500 text-center shadow-sm"
+                  className="flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-peach-500 text-center shadow-sm"
                 >
                   Get Started
                 </Link>

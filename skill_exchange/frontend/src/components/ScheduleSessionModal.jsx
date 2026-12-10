@@ -142,7 +142,7 @@ export default function ScheduleSessionModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="schedule-session-title"
-        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative animate-modal-in"
+        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl relative animate-modal-in"
       >
         <div className="absolute top-0 right-0 w-48 h-48 bg-peach-500/10 rounded-full blur-3xl pointer-events-none -mr-12 -mt-12" />
 
@@ -302,12 +302,12 @@ export default function ScheduleSessionModal({
             />
           </div>
 
-          <div className="pt-2 flex items-center justify-end gap-3 border-t border-gray-100">
+          <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 border-t border-gray-100">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-gray-700 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
             >
               Cancel
             </button>
@@ -315,7 +315,7 @@ export default function ScheduleSessionModal({
               type="submit"
               id="confirm-schedule-session-btn"
               disabled={isSubmitting || (!partner && connections.length === 0)}
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm active:scale-[0.98] disabled:opacity-50 flex items-center space-x-1.5"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm active:scale-[0.98] disabled:opacity-50 flex items-center justify-center space-x-1.5"
             >
               {isSubmitting ? (
                 <>

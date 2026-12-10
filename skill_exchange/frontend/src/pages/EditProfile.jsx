@@ -312,7 +312,7 @@ export default function EditProfile() {
               type="button"
               onClick={() => navigate('/profile')}
               disabled={submitting}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 transition-colors"
             >
               Cancel
             </button>
@@ -321,7 +321,7 @@ export default function EditProfile() {
               type="submit"
               id="save-profile-btn"
               disabled={submitting}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 focus:ring-4 focus:ring-peach-500/20 shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 focus:ring-4 focus:ring-peach-500/20 shadow-sm btn-green-glow transition-all flex items-center justify-center space-x-2 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>

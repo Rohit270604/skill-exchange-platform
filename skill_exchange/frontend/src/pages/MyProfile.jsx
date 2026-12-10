@@ -158,7 +158,7 @@ export default function MyProfile() {
   return (
     <div className="flex-1 py-6 px-4 sm:px-6 lg:px-8 animate-fade-in">
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 animate-fade-in">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-md z-50 animate-fade-in">
           <div
             className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border backdrop-blur-md ${
               toast.type === 'error'
@@ -263,13 +263,13 @@ export default function MyProfile() {
             <div className="flex-1 text-center sm:text-left space-y-2.5 min-w-0">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-gray-900 tracking-tight truncate">
+                  <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-gray-900 tracking-tight break-words">
                     {profile?.name}
                   </h1>
                   <p className="text-sm text-peach-700 font-semibold mt-0.5 truncate">{profile?.email}</p>
                 </div>
 
-                <div className="flex items-center justify-center sm:justify-end gap-2.5 flex-shrink-0">
+                <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 flex-shrink-0">
                   <Link
                     to="/profile/edit"
                     id="edit-profile-btn"
@@ -328,8 +328,8 @@ export default function MyProfile() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-1 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-1 space-y-6">
             <div className="glass-card border border-gray-200/80 rounded-2xl p-6 shadow-glass space-y-4">
               <h2 className="text-xs font-bold text-gray-600 uppercase tracking-wider flex items-center gap-2">
                 <svg className="w-4 h-4 text-peach-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -375,7 +375,7 @@ export default function MyProfile() {
                 About / Bio
               </h2>
               {profile?.bio || profileDetails.bio ? (
-                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap break-words">
                   {profile?.bio || profileDetails.bio}
                 </p>
               ) : (
@@ -399,7 +399,7 @@ export default function MyProfile() {
                 Learning Goals
               </h2>
               {profile?.learning_goals || profileDetails.learning_goals ? (
-                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+                <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap break-words">
                   {profile?.learning_goals || profileDetails.learning_goals}
                 </p>
               ) : (
@@ -416,7 +416,7 @@ export default function MyProfile() {
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-6">
             {/* Known Skills */}
             <div className="glass-card border border-gray-200/80 rounded-2xl p-6 shadow-glass space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -429,7 +429,7 @@ export default function MyProfile() {
                     Skills you can share with peers in exchange proposals
                   </p>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-200">
                     {offeredSkills.length} {offeredSkills.length === 1 ? 'Skill' : 'Skills'}
                   </span>
@@ -531,7 +531,7 @@ export default function MyProfile() {
                     Skills you are looking to acquire from fellow members
                   </p>
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-200">
                     {wantedSkills.length} {wantedSkills.length === 1 ? 'Skill' : 'Skills'}
                   </span>

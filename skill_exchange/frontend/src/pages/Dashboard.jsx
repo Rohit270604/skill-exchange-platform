@@ -140,8 +140,8 @@ export default function Dashboard() {
                   Active Member
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-gray-900 tracking-tight">
-                Welcome back, <span className="text-peach-600">{user?.name}</span>
+              <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-gray-900 tracking-tight break-words">
+                Welcome back, <span className="text-peach-600 break-words">{user?.name}</span>
               </h1>
               <p className="text-sm text-gray-600 max-w-2xl">
                 {user?.bio
@@ -154,7 +154,7 @@ export default function Dashboard() {
               <Link
                 to="/profile"
                 id="dashboard-manage-skills-btn"
-                className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl transition-all shadow-sm btn-green-glow active:scale-[0.98] inline-flex items-center space-x-1.5"
+                className="min-h-[44px] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 rounded-xl transition-all shadow-sm btn-green-glow active:scale-[0.98] inline-flex items-center space-x-1.5"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -166,7 +166,7 @@ export default function Dashboard() {
         </section>
 
         {/* Compact Quick-Access Cards (only real data) */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             to="/profile"
             className="group glass-card border border-gray-200/80 hover:border-peach-300 rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-glass transition-all duration-200 flex items-center justify-between gap-4"
@@ -263,7 +263,7 @@ export default function Dashboard() {
               id="refresh-recommendations-btn"
               onClick={fetchRecommendations}
               disabled={loading}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:text-peach-700 bg-white/90 hover:bg-peach-50 border border-gray-200 hover:border-peach-300 shadow-2xs transition-all self-start sm:self-auto disabled:opacity-50"
+              className="min-h-[42px] inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:text-peach-700 bg-white/90 hover:bg-peach-50 border border-gray-200 hover:border-peach-300 shadow-2xs transition-all self-start sm:self-auto disabled:opacity-50"
               title="Refresh recommendations"
             >
               <svg
@@ -333,11 +333,11 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto flex-shrink-0">
                 <Link
                   to="/profile"
                   id="empty-add-skills-btn"
-                  className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow inline-flex items-center space-x-1.5"
+                  className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow inline-flex items-center justify-center space-x-1.5"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -346,7 +346,7 @@ export default function Dashboard() {
                 </Link>
                 <Link
                   to="/profile/edit"
-                  className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-300 shadow-2xs transition-colors"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-gray-700 hover:text-gray-900 bg-white hover:bg-gray-50 border border-gray-300 shadow-2xs transition-colors"
                 >
                   Edit Profile
                 </Link>
@@ -357,7 +357,7 @@ export default function Dashboard() {
           {!loading && !error && recommendations.length > 0 && (
             <div
               id="recommendations-grid"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+              className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
             >
               {recommendations.map((rec) => {
                 const recUserId = rec.user_id || rec.id;

@@ -212,12 +212,12 @@ export default function LearningSessions() {
             </p>
           </div>
 
-          <div className="relative z-10 flex items-center gap-3">
+          <div className="relative z-10 flex items-center gap-3 w-full sm:w-auto">
             <button
               type="button"
               id="schedule-new-session-btn"
               onClick={() => setIsScheduleModalOpen(true)}
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow active:scale-[0.98] flex items-center space-x-1.5"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-peach-500 hover:bg-peach-600 transition-all shadow-sm btn-green-glow active:scale-[0.98] flex items-center justify-center space-x-1.5"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
@@ -228,13 +228,13 @@ export default function LearningSessions() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="glass-card border border-gray-200/80 rounded-2xl p-1.5 shadow-2xs flex flex-wrap gap-1">
+        <div className="glass-card border border-gray-200/80 rounded-2xl p-1.5 shadow-2xs grid grid-cols-2 lg:grid-cols-4 gap-1.5">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               id={`tab-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-[140px] text-center px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all ${
+              className={`min-h-[42px] text-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all ${
                 activeTab === tab.id
                   ? 'bg-peach-100 text-peach-900 border border-peach-200 shadow-2xs'
                   : 'text-gray-600 hover:text-gray-900 hover:bg-white/80'
@@ -319,7 +319,7 @@ export default function LearningSessions() {
 
                     <div className="flex-1 min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-display font-bold text-gray-900 tracking-tight truncate">
+                        <h3 className="text-base font-display font-bold text-gray-900 tracking-tight break-words min-w-0">
                           {sess.title}
                         </h3>
                         <SessionStatusPill status={sess.status} />

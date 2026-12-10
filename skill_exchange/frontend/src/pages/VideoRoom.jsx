@@ -15,6 +15,7 @@ export default function VideoRoom() {
   const [error, setError] = useState(null);
   const [isCompleting, setIsCompleting] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [jitsiState, setJitsiState] = useState('connecting');
 
   useEffect(() => {
     let isMounted = true;
@@ -75,18 +76,20 @@ export default function VideoRoom() {
 
   if (loading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center min-h-[70vh] bg-gray-900 text-white p-6">
-        <LoadingSpinner message="Securing video room and authorizing participant..." size="lg" />
-        <p className="text-xs text-gray-400 mt-3">Connecting to encrypted peer exchange channel...</p>
+      <div className="flex-1 flex flex-col items-center justify-center h-[calc(100dvh-65px)] bg-[#f8f9fa] text-gray-900 p-6">
+        <div className="glass-card border border-gray-200 rounded-2xl p-8 text-center shadow-sm max-w-sm w-full">
+          <LoadingSpinner message="Securing video room and authorizing participant..." size="lg" />
+          <p className="text-xs text-gray-500 mt-1">Connecting to your scheduled learning session...</p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex-1 flex items-center justify-center p-6 bg-[#f8f9fa] min-h-[60vh]">
-        <div className="max-w-md w-full bg-white border border-gray-200 rounded-2xl p-8 text-center space-y-4 shadow-sm">
-          <div className="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+      <div className="flex-1 flex items-center justify-center p-6 bg-[#f8f9fa] h-[calc(100dvh-65px)]">
+        <div className="max-w-md w-full glass-card border border-gray-200 rounded-2xl p-8 text-center space-y-4 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 border border-red-100 flex items-center justify-center mx-auto">
             <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
@@ -106,50 +109,99 @@ export default function VideoRoom() {
     );
   }
 
+  const partnerName =
+    sessionDetails?.partner_info?.name ||
+    sessionDetails?.partner_name ||
+    'Connected Peer';
+
+  const statusLabel =
+    jitsiState === 'joined'
+      ? 'In Call'
+      : sessionDetails?.status
+        ? sessionDetails.status.charAt(0).toUpperCase() + sessionDetails.status.slice(1)
+        : 'Ready';
+
+  const isStatusLive = jitsiState === 'joined' || sessionDetails?.status === 'live';
+
+  const meetingDomain = sessionDetails?.domain || 'meet.jit.si';
+  const meetingUrl =
+    sessionDetails?.meeting_url ||
+    (sessionDetails?.room_name ? `https://${meetingDomain}/${sessionDetails.room_name}` : '');
+
   return (
-    <div className="flex-1 flex flex-col bg-gray-950 text-white h-[calc(100vh-4rem)] overflow-hidden">
-      {/* Room Header Bar */}
-      <div className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex items-center justify-between gap-4 z-20">
-        <div className="flex items-center space-x-3 min-w-0">
+    <div className="flex flex-col bg-gray-950 text-white h-[calc(100dvh-65px)] min-h-0 w-full overflow-hidden">
+      {/* Compact Session Header Bar */}
+      <div className="shrink-0 bg-white border-b border-gray-200 text-gray-900 px-3 sm:px-5 py-2 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 z-20 shadow-xs">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             id="back-to-sessions-btn"
             onClick={handleLeaveMeeting}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
-            title="Leave and go back"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 border border-gray-200/80 transition-colors shrink-0"
+            title="Leave and return to sessions"
+            aria-label="Leave and return to sessions"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </button>
 
           <div className="min-w-0">
-            <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <h1 className="text-sm sm:text-base font-bold text-white tracking-tight truncate">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-sm sm:text-base font-bold text-gray-900 tracking-tight truncate max-w-[200px] sm:max-w-xs lg:max-w-md">
                 {sessionDetails?.title || 'Learning Session'}
               </h1>
+
               {sessionDetails?.skill_name && (
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-peach-500/20 text-peach-300 border border-peach-500/30">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-peach-50 text-peach-700 border border-peach-200 shrink-0">
                   {sessionDetails.skill_name}
                 </span>
               )}
-            </div>
-            <p className="text-xs text-gray-400 truncate">
-              Peer Partner:{' '}
-              <span className="text-gray-200 font-medium">
-                {sessionDetails?.partner_name || 'Connected Peer'}
+
+              <span
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold border shrink-0 ${
+                  isStatusLive
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-gray-100 text-gray-700 border-gray-200'
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    isStatusLive ? 'bg-peach-500 animate-pulse' : 'bg-gray-400'
+                  }`}
+                />
+                {statusLabel}
               </span>
+            </div>
+
+            <p className="text-xs text-gray-500 truncate mt-0.5">
+              Participant:{' '}
+              <span className="text-gray-800 font-semibold">{partnerName}</span>
             </p>
           </div>
         </div>
 
         {/* Room Header Controls */}
-        <div className="flex items-center space-x-2.5 flex-shrink-0">
+        <div className="flex items-center gap-2 shrink-0 ml-auto sm:ml-0">
           {toastMessage && (
-            <span className="text-xs text-red-400 hidden md:inline-block font-medium">
+            <span className="text-xs text-red-600 hidden md:inline-block font-medium">
               {toastMessage}
             </span>
+          )}
+
+          {meetingUrl && (
+            <a
+              href={meetingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open this Jitsi room directly in a new tab"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-colors"
+            >
+              <svg className="w-3.5 h-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              <span>Open in Tab</span>
+            </a>
           )}
 
           <button
@@ -157,7 +209,7 @@ export default function VideoRoom() {
             id="complete-session-btn"
             onClick={handleCompleteSession}
             disabled={isCompleting}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-sm active:scale-[0.98] disabled:opacity-50 flex items-center space-x-1.5"
+            className="min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-peach-500 hover:bg-peach-600 text-white transition-all shadow-sm btn-green-glow active:scale-[0.98] disabled:opacity-50 inline-flex items-center gap-1.5"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
@@ -169,7 +221,7 @@ export default function VideoRoom() {
             type="button"
             id="leave-session-btn"
             onClick={handleLeaveMeeting}
-            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600/80 hover:bg-red-600 text-white transition-all shadow-sm"
+            className="min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition-colors"
           >
             Leave
           </button>
@@ -177,17 +229,49 @@ export default function VideoRoom() {
       </div>
 
       {/* Embedded Jitsi Meeting Canvas */}
-      <div className="flex-1 w-full h-full relative bg-gray-900">
-        {sessionDetails?.room_name && (
+      <div className="flex-1 min-h-0 w-full relative bg-gray-950">
+        {sessionDetails?.room_name ? (
           <JitsiMeeting
-            domain={sessionDetails.domain || 'meet.jit.si'}
+            domain={meetingDomain}
             roomName={sessionDetails.room_name}
-            displayName={sessionDetails.display_name || user?.name || 'Member'}
-            userEmail={sessionDetails.user_email || user?.email || ''}
-            avatarUrl={user?.profile?.profile_photo_url || ''}
+            meetingUrl={meetingUrl}
+            displayName={
+              sessionDetails.user_info?.displayName ||
+              sessionDetails.display_name ||
+              user?.name ||
+              'Member'
+            }
+            userEmail={
+              sessionDetails.user_info?.email ||
+              sessionDetails.user_email ||
+              user?.email ||
+              ''
+            }
+            avatarUrl={
+              sessionDetails.user_info?.avatarUrl ||
+              user?.profile?.profile_photo_url ||
+              ''
+            }
             onLeave={handleLeaveMeeting}
+            onConnectionStateChange={setJitsiState}
             onError={(err) => console.warn('Jitsi runtime event:', err)}
           />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center p-6 text-center bg-gray-950">
+            <div className="max-w-sm bg-white text-gray-900 rounded-2xl p-6 border border-gray-200 shadow-lg space-y-3">
+              <h2 className="text-base font-bold">Meeting Room Unavailable</h2>
+              <p className="text-sm text-gray-600">
+                No room identifier was returned for this session. Please return to Learning Sessions and try again.
+              </p>
+              <button
+                type="button"
+                onClick={handleLeaveMeeting}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-peach-500 hover:bg-peach-600 text-white transition-colors"
+              >
+                Back to Learning Sessions
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </div>

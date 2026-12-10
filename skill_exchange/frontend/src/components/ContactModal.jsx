@@ -47,21 +47,21 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden animate-modal-in"
+        className="bg-white border border-gray-200 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl relative animate-modal-in"
       >
         <div className="absolute top-0 right-0 w-48 h-48 bg-peach-500/10 rounded-full blur-3xl pointer-events-none -mr-12 -mt-12" />
 
-        <div className="flex items-start justify-between pb-4 border-b border-gray-100">
-          <div className="flex items-center gap-3.5">
+        <div className="flex items-start justify-between gap-3 pb-4 border-b border-gray-100">
+          <div className="flex items-center gap-3.5 min-w-0">
             <Avatar
               src={photoUrl}
               name={name}
               size="lg"
-              className="ring-2 ring-peach-300"
+              className="ring-2 ring-peach-300 shrink-0"
             />
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 id="contact-modal-title" className="text-lg font-bold text-gray-900 tracking-tight">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 id="contact-modal-title" className="text-lg font-bold text-gray-900 tracking-tight break-words">
                   {name}
                 </h3>
                 <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-peach-100 text-peach-800 border border-peach-300">
@@ -101,7 +101,7 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
             Direct Contact Information
           </h4>
 
-          <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+          <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-peach-100 text-peach-700 flex items-center justify-center flex-shrink-0 border border-peach-200">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -139,7 +139,7 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
           </div>
 
           {phone ? (
-            <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-peach-100 text-peach-700 flex items-center justify-center flex-shrink-0 border border-peach-200">
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -221,7 +221,7 @@ export default function ContactModal({ isOpen, onClose, contactUser, connectionD
             type="button"
             id="contact-modal-done-btn"
             onClick={onClose}
-            className="px-5 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-xl transition-colors"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2 text-xs sm:text-sm font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-xl transition-colors"
           >
             Close
           </button>

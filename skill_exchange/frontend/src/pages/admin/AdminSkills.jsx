@@ -400,7 +400,7 @@ export default function AdminSkills() {
       {/* ADD SKILL MODAL */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-gray-200 animate-modal-in">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 className="text-lg font-display font-bold text-gray-900">Add New Master Skill</h3>
               <button
@@ -499,7 +499,7 @@ export default function AdminSkills() {
       {/* EDIT SKILL MODAL */}
       {editingSkill && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/45 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 animate-modal-in">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-gray-200 animate-modal-in">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 className="text-lg font-display font-bold text-gray-900">Edit Skill #{editingSkill.id}</h3>
               <button
